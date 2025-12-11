@@ -1,0 +1,34 @@
+[project]
+name = "code-exec-w-mcp"
+version = "0.1.0"
+description = "Code Execution with MCP - LangChain agents with Amazon Bedrock AgentCore"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    # MCP Tool Dependencies
+    "PyGithub",
+    "slack-sdk",
+    "pydantic",
+    # AWS and Bedrock
+    "boto3",
+    "bedrock-agentcore",
+    # LangChain
+    "langchain",
+    "langchain-aws",
+    "langchain-core",
+    "zmq>=0.0.0",
+    "python-dotenv>=1.2.1",
+    "langgraph>=1.0.4",
+    # LangSmith for tracing and monitoring
+    "langsmith>=0.1.0",
+    "pyyaml>=6.0.3",
+]
+
+[tool.uv]
+dev-dependencies = [
+    "pytest",
+    "pytest-asyncio",
+    "ruff",
+    "mypy",
+    "bandit",
+]
