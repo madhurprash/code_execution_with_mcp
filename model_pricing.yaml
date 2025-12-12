@@ -29,6 +29,11 @@ models:
     batch_output: 0.0075
     cache_write: 0.00375
     cache_read: 0.0003
+  
+  # Claude Sonnet 4.5
+  claude-sonnet-4:
+    input: 0.003
+    output: 0.015
 
   # Claude Sonnet 4.5 (Computer Use)
   claude-sonnet-4.5-computer-use:
@@ -45,6 +50,10 @@ bedrock_model_mapping:
   "us.anthropic.claude-sonnet-4-5-20250929-v1:0": "claude-sonnet-4.5"
   "anthropic.claude-sonnet-4-5-20250929-v1:0": "claude-sonnet-4.5"
 
+  # Sonnet 4 (May 2025)
+  "us.anthropic.claude-sonnet-4-20250514-v1:0": "claude-sonnet-4"
+  "anthropic.claude-sonnet-4-20250514-v1:0": "claude-sonnet-4"
+
   # Haiku 4.5
   "anthropic.claude-haiku-4-5-20251001-v1:0": "claude-haiku-4.5"
   "us.anthropic.claude-haiku-4-5-20251001-v1:0": "claude-haiku-4.5"
@@ -56,3 +65,14 @@ bedrock_model_mapping:
   # Opus (if available)
   "anthropic.claude-opus-4-5:0": "claude-opus-4.5"
   "us.anthropic.claude-opus-4-5:0": "claude-opus-4.5"
+
+# OpenAI Model Pricing
+# All prices are per 1,000 tokens in USD
+# Source: OpenAI pricing page
+openai_models:
+  # GPT OSS 20B
+  gpt-oss-20b:
+    input: 0.00007
+    output: 0.0003
+    batch_input: 0.000035
+    batch_output: 0.00015

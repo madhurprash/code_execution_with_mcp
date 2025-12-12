@@ -1,0 +1,49 @@
+# Configuration file for Code Execution with MCP Agent
+# This file contains settings that may change frequently
+
+general:
+  name: "Code Execution with MCP - LangChain Agent"
+  description: "AI agent that uses Amazon Bedrock AgentCore Code Interpreter to execute code with MCP tools"
+
+# Model configuration
+model_information:
+  # Amazon Bedrock model configuration
+  model_id: "us.anthropic.claude-sonnet-4-20250514-v1:0"
+  # AWS region for Bedrock
+  default_region: "us-west-2"
+  # Inference parameters can be added here if needed in the future
+  inference_parameters:
+    temperature: 0.0
+    max_tokens: 4096
+
+# MCP Registry configuration
+mcp_registry:
+  # Path to MCP registry directory
+  registry_path: "mcp_registry"
+  # Python dependencies to install in sandbox for MCP support
+  dependencies:
+    - "fastmcp"
+    - "slack-sdk"
+    - "PyGithub"
+    - "pydantic"
+
+# Code Interpreter configuration
+code_interpreter:
+  # Name for the code interpreter instance
+  name: "mcp_code_execnewone"
+  # Description of the code interpreter's purpose
+  description: "Code Interpreter for MCP tool discovery and execution"
+
+# Node.js installation commands for MCP servers
+nodejs_setup:
+  install_commands:
+    - "apt-get update && apt-get install -y curl"
+    - "curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash"
+    - 'export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" && nvm install --lts && nvm use --lts'
+
+# File paths
+file_paths:
+  # Path to system prompt file for the agent
+  system_prompt: "system_prompts/code_exec_prompt.txt"
+  # Path to model pricing data file
+  model_pricing: "model_pricing.yaml"

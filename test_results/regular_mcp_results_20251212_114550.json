@@ -1,0 +1,192 @@
+{
+  "test_run": {
+    "start_time": "2025-12-12T11:45:53.813294",
+    "test_run_id": "20251212_114553",
+    "model_id": "us.anthropic.claude-sonnet-4-20250514-v1:0",
+    "total_questions": 12,
+    "end_time": "2025-12-12T11:46:20.699674",
+    "duration_seconds": 0.0
+  },
+  "questions": [
+    {
+      "question_id": 1,
+      "question": "Find all repositories owned by user madhurprash and list them with their descriptions",
+      "category": "repository_search",
+      "difficulty": "easy",
+      "expected_tools": [
+        "search_repositories",
+        "search_users"
+      ],
+      "response": null,
+      "metrics": null,
+      "success": false,
+      "error": "StructuredTool does not support sync invocation."
+    },
+    {
+      "question_id": 2,
+      "question": "Analyze the repository structure of fmbench-orchestrator and identify the main components and their purposes",
+      "category": "complex",
+      "difficulty": "hard",
+      "expected_tools": [
+        "list_repository_files",
+        "get_file_contents",
+        "search_code"
+      ],
+      "response": null,
+      "metrics": null,
+      "success": false,
+      "error": "An error occurred (ValidationException) when calling the Converse operation: The model returned the following errors: messages.2: `tool_use` ids were found without `tool_result` blocks immediately after: tooluse_Gt23TBw3S-aYlecQyGrNcQ. Each `tool_use` block must have a corresponding `tool_result` block in the next message."
+    },
+    {
+      "question_id": 3,
+      "question": "Find all repositories owned by madhurprash that are related to agent frameworks or multi-agent systems",
+      "category": "repository_search",
+      "difficulty": "medium",
+      "expected_tools": [
+        "search_repositories"
+      ],
+      "response": null,
+      "metrics": null,
+      "success": false,
+      "error": "An error occurred (ValidationException) when calling the Converse operation: The model returned the following errors: messages.2: `tool_use` ids were found without `tool_result` blocks immediately after: tooluse_Gt23TBw3S-aYlecQyGrNcQ. Each `tool_use` block must have a corresponding `tool_result` block in the next message."
+    },
+    {
+      "question_id": 4,
+      "question": "Search for all Jupyter notebooks in the amazon-bedrock-agentcore-samples repository owned by madhurprash",
+      "category": "code_search",
+      "difficulty": "easy",
+      "expected_tools": [
+        "list_repository_files",
+        "search_code"
+      ],
+      "response": null,
+      "metrics": null,
+      "success": false,
+      "error": "An error occurred (ValidationException) when calling the Converse operation: The model returned the following errors: messages.2: `tool_use` ids were found without `tool_result` blocks immediately after: tooluse_Gt23TBw3S-aYlecQyGrNcQ. Each `tool_use` block must have a corresponding `tool_result` block in the next message."
+    },
+    {
+      "question_id": 5,
+      "question": "Find all Python files that implement agent orchestration in the A2A-Multi-Agents-AgentCore repository",
+      "category": "code_search",
+      "difficulty": "hard",
+      "expected_tools": [
+        "search_code",
+        "list_repository_files"
+      ],
+      "response": null,
+      "metrics": null,
+      "success": false,
+      "error": "An error occurred (ValidationException) when calling the Converse operation: The model returned the following errors: messages.2: `tool_use` ids were found without `tool_result` blocks immediately after: tooluse_Gt23TBw3S-aYlecQyGrNcQ. Each `tool_use` block must have a corresponding `tool_result` block in the next message."
+    },
+    {
+      "question_id": 6,
+      "question": "Search for code that uses Amazon Bedrock API calls in the meta-tools-and-agents repository",
+      "category": "code_search",
+      "difficulty": "medium",
+      "expected_tools": [
+        "search_code"
+      ],
+      "response": null,
+      "metrics": null,
+      "success": false,
+      "error": "An error occurred (ValidationException) when calling the Converse operation: The model returned the following errors: messages.2: `tool_use` ids were found without `tool_result` blocks immediately after: tooluse_Gt23TBw3S-aYlecQyGrNcQ. Each `tool_use` block must have a corresponding `tool_result` block in the next message."
+    },
+    {
+      "question_id": 7,
+      "question": "Analyze the strands-multi-agentic-system repository and identify all sample implementations provided",
+      "category": "complex",
+      "difficulty": "hard",
+      "expected_tools": [
+        "list_repository_files",
+        "get_file_contents",
+        "search_code"
+      ],
+      "response": null,
+      "metrics": null,
+      "success": false,
+      "error": "An error occurred (ValidationException) when calling the Converse operation: The model returned the following errors: messages.2: `tool_use` ids were found without `tool_result` blocks immediately after: tooluse_Gt23TBw3S-aYlecQyGrNcQ. Each `tool_use` block must have a corresponding `tool_result` block in the next message."
+    },
+    {
+      "question_id": 8,
+      "question": "Find all configuration YAML files in the AgentWatch repository and list their purposes",
+      "category": "code_search",
+      "difficulty": "medium",
+      "expected_tools": [
+        "list_repository_files",
+        "search_code",
+        "get_file_contents"
+      ],
+      "response": null,
+      "metrics": null,
+      "success": false,
+      "error": "An error occurred (ValidationException) when calling the Converse operation: The model returned the following errors: messages.2: `tool_use` ids were found without `tool_result` blocks immediately after: tooluse_Gt23TBw3S-aYlecQyGrNcQ. Each `tool_use` block must have a corresponding `tool_result` block in the next message."
+    },
+    {
+      "question_id": 9,
+      "question": "What AWS services does the AWS_CloudGuardMCP repository integrate with? Search the code for boto3 clients",
+      "category": "complex",
+      "difficulty": "hard",
+      "expected_tools": [
+        "search_code",
+        "get_file_contents"
+      ],
+      "response": null,
+      "metrics": null,
+      "success": false,
+      "error": "An error occurred (ValidationException) when calling the Converse operation: The model returned the following errors: messages.2: `tool_use` ids were found without `tool_result` blocks immediately after: tooluse_Gt23TBw3S-aYlecQyGrNcQ. Each `tool_use` block must have a corresponding `tool_result` block in the next message."
+    },
+    {
+      "question_id": 10,
+      "question": "Compare the star counts of madhurprash's repositories and identify the top 3 most popular ones",
+      "category": "repository_search",
+      "difficulty": "medium",
+      "expected_tools": [
+        "search_repositories"
+      ],
+      "response": null,
+      "metrics": null,
+      "success": false,
+      "error": "An error occurred (ValidationException) when calling the Converse operation: The model returned the following errors: messages.2: `tool_use` ids were found without `tool_result` blocks immediately after: tooluse_Gt23TBw3S-aYlecQyGrNcQ. Each `tool_use` block must have a corresponding `tool_result` block in the next message."
+    },
+    {
+      "question_id": 11,
+      "question": "What agent patterns are demonstrated in the meta-tools-and-agents repository? Analyze the Jupyter notebooks",
+      "category": "complex",
+      "difficulty": "hard",
+      "expected_tools": [
+        "list_repository_files",
+        "get_file_contents",
+        "search_code"
+      ],
+      "response": null,
+      "metrics": null,
+      "success": false,
+      "error": "An error occurred (ValidationException) when calling the Converse operation: The model returned the following errors: messages.2: `tool_use` ids were found without `tool_result` blocks immediately after: tooluse_Gt23TBw3S-aYlecQyGrNcQ. Each `tool_use` block must have a corresponding `tool_result` block in the next message."
+    },
+    {
+      "question_id": 12,
+      "question": "Analyze all madhurprash's repositories and identify which ones use LangChain, OpenAI, or Anthropic APIs",
+      "category": "complex",
+      "difficulty": "hard",
+      "expected_tools": [
+        "search_repositories",
+        "search_code",
+        "get_file_contents"
+      ],
+      "response": null,
+      "metrics": null,
+      "success": false,
+      "error": "An error occurred (ValidationException) when calling the Converse operation: The model returned the following errors: messages.2: `tool_use` ids were found without `tool_result` blocks immediately after: tooluse_Gt23TBw3S-aYlecQyGrNcQ. Each `tool_use` block must have a corresponding `tool_result` block in the next message."
+    }
+  ],
+  "statistics": {
+    "total_latency": 0.0,
+    "total_tokens": 0,
+    "total_cost": 0.0,
+    "by_category": {},
+    "by_difficulty": {},
+    "avg_latency": 0.0,
+    "avg_tokens": 0.0,
+    "avg_cost": 0.0
+  }
+}

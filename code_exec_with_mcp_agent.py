@@ -24,18 +24,21 @@ import yaml
 import logging
 import argparse
 import boto3
+from utils import *
 from constants import *
 from pathlib import Path
 from dotenv import load_dotenv
-from typing import Any, Dict, Optional
+# this is to provide traceability as a part of the 
+# agent invocations
+from langsmith import traceable
 from langchain.tools import tool
+from typing import Any, Dict, Optional
 from langchain.agents import create_agent
+from botocore.exceptions import ClientError
 from langchain_aws import ChatBedrockConverse
+from langchain_core.messages import HumanMessage
 from langchain_core.prompts import PromptTemplate
 from langgraph.checkpoint.memory import MemorySaver
-from langchain_core.messages import HumanMessage
-from botocore.exceptions import ClientError
-from langsmith import traceable
 from langsmith.run_helpers import get_current_run_tree
 
 # Load environment variables from .env file
@@ -49,8 +52,14 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 # Global session state for boto3 clients
-_dp_client = None  # Data plane client
-_cp_client = None  # Control plane client
+# Data plane client
+_dp_client = None
+# Control plane client
+_cp_client = None
+# This is the interpreter ID and the session ID that will be used 
+# in the duration of different calls to the agent. The agent will be 
+# able to use a long running code execution environment and then be able
+# to run and execute the MCP code there.
 _interpreter_id: Optional[str] = None
 _session_id: Optional[str] = None
 
@@ -60,220 +69,17 @@ _files_uploaded = False
 _deps_installed = False
 _nodejs_installed = False
 
-# Global pricing data cache
-_pricing_data: Optional[Dict[str, Any]] = None
-
-
-def _load_pricing_data() -> Dict[str, Any]:
-    """Load pricing data from YAML file.
-
-    Returns:
-        Dictionary with pricing data
-    """
-    global _pricing_data
-
-    if _pricing_data is not None:
-        return _pricing_data
-
-    pricing_file = Path("model_pricing.yaml")
-    if not pricing_file.exists():
-        logger.warning("Pricing file not found, using default values")
-        return {}
-
-    try:
-        with open(pricing_file, "r", encoding="utf-8") as f:
-            _pricing_data = yaml.safe_load(f)
-        logger.debug("Loaded pricing data from model_pricing.yaml")
-        return _pricing_data
-    except Exception as e:
-        logger.error(f"Failed to load pricing data: {e}", exc_info=True)
-        return {}
-
-
-def _calculate_cost(
-    model_id: str,
-    input_tokens: int,
-    output_tokens: int,
-    cache_read_tokens: int = 0,
-    cache_write_tokens: int = 0,
-) -> float:
-    """Calculate estimated cost based on token usage.
-
-    Args:
-        model_id: Amazon Bedrock model ID
-        input_tokens: Number of input tokens
-        output_tokens: Number of output tokens
-        cache_read_tokens: Number of cache read tokens (prompt caching)
-        cache_write_tokens: Number of cache write tokens (prompt caching)
-
-    Returns:
-        Estimated cost in dollars
-    """
-    pricing_data = _load_pricing_data()
-
-    # Map Bedrock model ID to pricing model name
-    model_mapping = pricing_data.get("bedrock_model_mapping", {})
-    pricing_model = model_mapping.get(model_id)
-
-    if not pricing_model:
-        logger.warning(f"No pricing mapping for model {model_id}, using Sonnet 4.5 pricing")
-        pricing_model = "claude-sonnet-4.5"
-
-    # Get pricing for the model
-    models_pricing = pricing_data.get("models", {})
-    model_pricing = models_pricing.get(pricing_model)
-
-    if not model_pricing:
-        logger.warning(f"No pricing found for {pricing_model}, using default Sonnet 4.5 pricing")
-        model_pricing = {
-            "input": 0.003,
-            "output": 0.015,
-            "cache_read": 0.0003,
-            "cache_write": 0.00375,
-        }
-
-    # Calculate costs (pricing is per 1000 tokens)
-    input_cost = (input_tokens / 1000) * model_pricing.get("input", 0.003)
-    output_cost = (output_tokens / 1000) * model_pricing.get("output", 0.015)
-    cache_read_cost = (cache_read_tokens / 1000) * model_pricing.get("cache_read", 0.0003)
-    cache_write_cost = (cache_write_tokens / 1000) * model_pricing.get("cache_write", 0.00375)
-
-    total_cost = input_cost + output_cost + cache_read_cost + cache_write_cost
-
-    return total_cost
-
-
-def call_tool(
-    tool_name: str,
-    arguments: Dict[str, Any],
-) -> Dict[str, Any]:
-    """Call a tool on the Code Interpreter using invoke_code_interpreter API.
-
-    This is the core helper function that wraps the boto3 invoke_code_interpreter call.
-    It follows the pattern from the AWS AgentCore samples.
-
-    Args:
-        tool_name: Name of the tool to call (e.g., 'executeCommand', 'writeFiles', 'executeCode')
-        arguments: Dictionary of arguments to pass to the tool
-
-    Returns:
-        Dictionary with the tool result
-
-    Example:
-        result = call_tool("executeCommand", {"command": "pip install requests"})
-    """
-    global _dp_client, _interpreter_id, _session_id
-
-    if not _dp_client or not _interpreter_id or not _session_id:
-        raise RuntimeError(
-            "Code Interpreter not initialized. Call _get_or_create_code_client first."
-        )
-
-    logger.debug(f"Calling tool: {tool_name}")
-    logger.debug(f"Arguments: {json.dumps(arguments, indent=2, default=str)}")
-
-    try:
-        response = _dp_client.invoke_code_interpreter(
-            codeInterpreterIdentifier=_interpreter_id,
-            sessionId=_session_id,
-            name=tool_name,
-            arguments=arguments,
-        )
-
-        # Process the stream and extract result
-        for event in response["stream"]:
-            if "result" in event:
-                result = event["result"]
-                logger.debug(f"Tool result: {json.dumps(result, indent=2, default=str)}")
-                return result
-
-        # If no result found in stream
-        logger.warning(f"No result found in stream for tool: {tool_name}")
-        return {"isError": True, "content": [{"text": "No result in response stream"}]}
-
-    except Exception as e:
-        logger.error(f"Error calling tool {tool_name}: {e}", exc_info=True)
-        return {"isError": True, "content": [{"text": f"Tool execution error: {str(e)}"}]}
-
-
-def _collect_mcp_registry_files() -> list[dict[str, str]]:
-    """Collect all MCP registry files for upload to sandbox.
-
-    Returns:
-        List of dicts with 'path' and 'text' keys for each file
-    """
-    logger.info("Collecting MCP registry files for upload")
-
-    files_to_upload = []
-    mcp_path = Path(MCP_REGISTRY_PATH)
-
-    if not mcp_path.exists():
-        logger.warning(f"MCP registry path not found: {MCP_REGISTRY_PATH}")
-        return []
-
-    # Walk through all Python files in mcp_registry
-    for py_file in mcp_path.rglob("*.py"):
-        try:
-            with open(py_file, "r", encoding="utf-8") as f:
-                content = f.read()
-
-            # Create relative path for sandbox
-            # py_file is already relative to cwd, so just use it as-is
-            relative_path = py_file
-
-            files_to_upload.append(
-                {
-                    "path": str(relative_path),
-                    "text": content,
-                }
-            )
-            logger.debug(f"Added file: {relative_path}")
-
-        except Exception as e:
-            logger.warning(f"Failed to read {py_file}: {e}")
-            continue
-
-    logger.info(f"Collected {len(files_to_upload)} files for upload")
-    return files_to_upload
-
-
-def _build_system_prompt() -> str:
-    """Build system prompt from file.
-
-    Loads the system prompt from CODE_EXEC_SYSTEM_PROMPT_FPATH defined in constants.py.
-
-    Returns:
-        System prompt string
-    """
-    logger.info(f"Loading system prompt from {CODE_EXEC_SYSTEM_PROMPT_FPATH}")
-
-    prompt_path = Path(CODE_EXEC_SYSTEM_PROMPT_FPATH)
-    if not prompt_path.exists():
-        error_msg = f"System prompt file not found at {CODE_EXEC_SYSTEM_PROMPT_FPATH}"
-        logger.error(error_msg)
-        raise FileNotFoundError(error_msg)
-
-    try:
-        with open(prompt_path, "r", encoding="utf-8") as f:
-            system_prompt = f.read()
-
-        logger.debug(f"Loaded system prompt ({len(system_prompt)} chars)")
-        return system_prompt
-
-    except Exception as e:
-        logger.error(f"Failed to load system prompt: {e}", exc_info=True)
-        raise
-
-
 def _get_or_create_code_client(
     region: str,
     timeout_seconds: int = 8 * 60 * 60,  # up to 8 hours
 ) -> None:
     """Initialize boto3 clients and ensure an ACTIVE Code Interpreter session exists.
 
-    If there is no session or the previous one has stopped/timed out,
-    start a new session and reset the sandbox-init flags so that files,
-    deps, and env vars are re-applied exactly once per session.
+    Simplified approach:
+    1. Create boto3 clients if needed
+    2. If CODE_INTERPRETER_ID is set, use it directly
+    3. Otherwise, create a new Code Interpreter (handle conflicts by listing sessions)
+    4. Start or reuse an active session
 
     Args:
         region: AWS region for the Code Interpreter
@@ -281,6 +87,13 @@ def _get_or_create_code_client(
     """
     global _dp_client, _cp_client, _interpreter_id, _session_id
     global _env_initialized, _files_uploaded, _deps_installed, _nodejs_installed
+
+    # Load config
+    config = load_config()
+    code_interpreter_name = config.get("code_interpreter").get("name", "mcp_code")
+    code_interpreter_description = config.get("code_interpreter").get(
+        "description", "Code Interpreter for MCP tool discovery and execution"
+    )
 
     # Create boto3 clients once per process
     if _dp_client is None or _cp_client is None:
@@ -293,11 +106,11 @@ def _get_or_create_code_client(
     if _interpreter_id is None:
         if CODE_INTERPRETER_ID:
             # Use existing interpreter from environment
-            logger.info(f"Using existing Code Interpreter: {CODE_INTERPRETER_ID}")
+            logger.info(f"Using Code Interpreter from environment: {CODE_INTERPRETER_ID}")
             _interpreter_id = CODE_INTERPRETER_ID
         else:
-            # Create new interpreter
-            logger.info("Creating new Code Interpreter")
+            # Try to create new Code Interpreter or find existing one
+            logger.info("Creating Code Interpreter")
             if not CODE_INTERPRETER_ROLE_ARN:
                 raise ValueError(
                     "CODE_INTERPRETER_ROLE_ARN must be set in environment "
@@ -306,20 +119,66 @@ def _get_or_create_code_client(
 
             try:
                 interpreter_response = _cp_client.create_code_interpreter(
-                    name=CODE_INTERPRETER_NAME,
-                    description=CODE_INTERPRETER_DESCRIPTION,
+                    name=code_interpreter_name,
+                    description=code_interpreter_description,
                     executionRoleArn=CODE_INTERPRETER_ROLE_ARN,
                     networkConfiguration={"networkMode": "PUBLIC"},
                 )
                 _interpreter_id = interpreter_response["codeInterpreterId"]
                 logger.info(f"Created new Code Interpreter: {_interpreter_id}")
-            except Exception as e:
-                logger.error(f"Failed to create Code Interpreter: {e}", exc_info=True)
-                raise
+            except ClientError as e:
+                if e.response['Error']['Code'] == 'ConflictException':
+                    # Interpreter already exists, find it by listing interpreters
+                    logger.info("Interpreter exists, finding it by name...")
+                    try:
+                        list_response = _cp_client.list_code_interpreters(maxResults=100)
+                        existing_interpreters = list_response.get("codeInterpreters", [])
 
-    # No session yet → start a fresh one
+                        for interpreter in existing_interpreters:
+                            if interpreter.get("name") == code_interpreter_name:
+                                _interpreter_id = interpreter["codeInterpreterId"]
+                                logger.info(f"Found Code Interpreter: {_interpreter_id}")
+                                break
+
+                        if _interpreter_id is None:
+                            raise ValueError(
+                                f"Interpreter '{code_interpreter_name}' exists but couldn't be found. "
+                                f"Set CODE_INTERPRETER_ID environment variable."
+                            )
+                    except Exception as list_error:
+                        logger.error(f"Failed to find existing interpreter: {list_error}", exc_info=True)
+                        raise ValueError(
+                            f"Interpreter '{code_interpreter_name}' exists but couldn't be found. "
+                            f"Set CODE_INTERPRETER_ID environment variable to the interpreter ID."
+                        ) from list_error
+                else:
+                    logger.error(f"Failed to create Code Interpreter: {e}", exc_info=True)
+                    raise
+
+    # Now that we have the interpreter ID, check for existing active sessions
     if _session_id is None:
-        logger.info("Starting new Code Interpreter session")
+        logger.info("Checking for existing active sessions...")
+        try:
+            # List sessions for this interpreter
+            sessions_response = _dp_client.list_code_interpreter_sessions(
+                codeInterpreterIdentifier=_interpreter_id,
+                status="READY",  # Only get READY sessions
+                maxResults=10
+            )
+            sessions = sessions_response.get("items", [])
+
+            if sessions:
+                # Reuse the first READY session
+                _session_id = sessions[0].get("sessionId")
+                logger.info(f"Reusing existing READY session: {_session_id}")
+                # Don't reset flags - session is already initialized
+                return
+            else:
+                logger.info("No existing READY sessions found, starting new session")
+        except Exception as e:
+            logger.warning(f"Failed to list sessions: {e}, will create new session")
+
+        # Start a new session
         try:
             session_response = _dp_client.start_code_interpreter_session(
                 codeInterpreterIdentifier=_interpreter_id,
@@ -329,7 +188,7 @@ def _get_or_create_code_client(
             _session_id = session_response["sessionId"]
             logger.info(f"Started new session: {_session_id}")
 
-            # Reset per-session flags
+            # Reset per-session flags for new session
             _env_initialized = False
             _files_uploaded = False
             _deps_installed = False
@@ -339,7 +198,7 @@ def _get_or_create_code_client(
             logger.error(f"Failed to start session: {e}", exc_info=True)
             raise
 
-    # We *do* have a session; check if it's still ACTIVE
+    # We already have a session ID; verify it's still active
     try:
         resp = _dp_client.get_code_interpreter_session(
             codeInterpreterIdentifier=_interpreter_id,
@@ -347,14 +206,18 @@ def _get_or_create_code_client(
         )
         status = resp.get("status")
         logger.debug(f"Current session status: {status}")
+
+        if status in ["READY"]:
+            # Session is still active, continue using it
+            return
     except ClientError as e:
         # Treat any client error as "session is gone"
         logger.warning(f"Failed to check session status: {e}")
-        status = "UNKNOWN"
 
-    if status not in ["ACTIVE", "READY"]:
-        # Session is STOPPING / STOPPED / unknown → start a new one
-        logger.info(f"Session is {status}, starting new session")
+    # Session is not active or doesn't exist, start a new one
+    logger.info("Session is not active, starting new session")
+    try:
+        # Try to stop old session gracefully
         try:
             _dp_client.stop_code_interpreter_session(
                 codeInterpreterIdentifier=_interpreter_id,
@@ -363,24 +226,23 @@ def _get_or_create_code_client(
         except Exception as e:
             logger.debug(f"Error stopping old session: {e}")
 
-        try:
-            session_response = _dp_client.start_code_interpreter_session(
-                codeInterpreterIdentifier=_interpreter_id,
-                name="mcp-session",
-                sessionTimeoutSeconds=timeout_seconds,
-            )
-            _session_id = session_response["sessionId"]
-            logger.info(f"Started new session: {_session_id}")
+        # Start new session
+        session_response = _dp_client.start_code_interpreter_session(
+            codeInterpreterIdentifier=_interpreter_id,
+            name="mcp-session",
+            sessionTimeoutSeconds=timeout_seconds,
+        )
+        _session_id = session_response["sessionId"]
+        logger.info(f"Started new session: {_session_id}")
 
-            # New sandbox → reset per-session flags so init runs again
-            _env_initialized = False
-            _files_uploaded = False
-            _deps_installed = False
-            _nodejs_installed = False
-        except Exception as e:
-            logger.error(f"Failed to start new session: {e}", exc_info=True)
-            raise
-
+        # New sandbox → reset per-session flags
+        _env_initialized = False
+        _files_uploaded = False
+        _deps_installed = False
+        _nodejs_installed = False
+    except Exception as e:
+        logger.error(f"Failed to start new session: {e}", exc_info=True)
+        raise
 
 @tool
 def execute_python(
@@ -404,15 +266,15 @@ def execute_python(
         JSON string with execution results including stdout, stderr, and exitCode
     """
     global _env_initialized, _files_uploaded, _deps_installed, _nodejs_installed
-
     if description:
         logger.info(f"Executing code: {description}")
     else:
         logger.info("Executing code")
-
     try:
-        region = os.getenv("AWS_REGION", DEFAULT_REGION)
-
+        # Load config
+        config = load_config()
+        default_region = config.get("model_information").get("default_region", boto3.session.Session().region_name)
+        region = os.getenv("AWS_REGION", default_region)
         # Initialize Code Interpreter session
         _get_or_create_code_client(region)
 
@@ -422,16 +284,8 @@ def execute_python(
             try:
                 # Install Node.js using nvm (Node Version Manager)
                 # This is more reliable than apt-get in containerized environments
-                nodejs_install_commands = [
-                    # Install curl if not present
-                    "apt-get update && apt-get install -y curl",
-                    # Install nvm
-                    "curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash",
-                    # Source nvm and install Node.js LTS
-                    'export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" && nvm install --lts && nvm use --lts',
-                ]
-
-                for cmd in nodejs_install_commands:
+                nodejs_commands = config.get("nodejs_setup", {}).get("install_commands", [])
+                for cmd in nodejs_commands:
                     logger.info(f"Running: {cmd[:50]}...")
                     result = call_tool("executeCommand", {"command": cmd})
                     if result.get("isError"):
@@ -440,20 +294,17 @@ def execute_python(
                         stdout = result.get("structuredContent", {}).get("stdout", "")
                         if stdout:
                             logger.debug(f"Output: {stdout[:200]}")
-
                 # Verify Node.js installation
                 verify_result = call_tool(
                     "executeCommand",
                     {"command": 'export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" && node --version && npm --version'}
                 )
-
                 if not verify_result.get("isError"):
                     stdout = verify_result.get("structuredContent", {}).get("stdout", "")
                     logger.info(f"Node.js installed successfully: {stdout}")
                     _nodejs_installed = True
                 else:
                     logger.error(f"Node.js installation verification failed: {verify_result}")
-
             except Exception as e:
                 logger.error(f"Failed to install Node.js: {e}", exc_info=True)
                 logger.warning("MCP server tools may not work without Node.js")
@@ -461,8 +312,7 @@ def execute_python(
         # 2) Upload MCP registry files once per sandbox session
         if not _files_uploaded:
             logger.info("Uploading MCP registry files to sandbox")
-            files_to_upload = _collect_mcp_registry_files()
-
+            files_to_upload = collect_mcp_registry_files()
             if files_to_upload:
                 try:
                     upload_result = call_tool("writeFiles", {"content": files_to_upload})
@@ -482,7 +332,8 @@ def execute_python(
         if not _deps_installed:
             logger.info("Installing MCP dependencies in sandbox")
             try:
-                for dep in MCP_DEPENDENCIES:
+                mcp_dependencies = config.get("mcp_registry", {}).get("dependencies", [])
+                for dep in mcp_dependencies:
                     logger.info(f"Installing {dep}...")
                     install_result = call_tool(
                         "executeCommand",
@@ -519,10 +370,8 @@ def execute_python(
             code = env_setup + "\n" + code
             _env_initialized = True
             logger.info("Environment variables initialized")
-
         if description:
             code = f"# {description}\n{code}"
-
         logger.debug(f"Generated code:\n{code}")
 
         # 5) Execute code in the *same* sandbox session, keeping context
@@ -555,7 +404,6 @@ def execute_python(
                 "content": [{"text": f"Execution error: {str(e)}"}],
             }
         )
-
 
 @tool
 def list_directory(
@@ -628,7 +476,6 @@ def glob_search(
         search_path = Path(base_path)
         if not search_path.exists():
             return json.dumps({"error": f"Base path not found: {base_path}"})
-
         # Use rglob for recursive search if ** is in pattern
         if "**" in pattern:
             matches = list(search_path.rglob(pattern.replace("**/", "")))
@@ -644,7 +491,6 @@ def glob_search(
 
         logger.debug(f"Found {len(matches)} matches for pattern: {pattern}")
         return json.dumps(result, indent=2)
-
     except Exception as e:
         logger.error(f"Glob search failed: {e}", exc_info=True)
         return json.dumps({"error": str(e)})
@@ -781,20 +627,27 @@ def read_file_tool(
 
 
 def _create_agent_executor(
-    model_id: str = DEFAULT_MODEL_ID,
-    region: str = DEFAULT_REGION,
+    model_id: str = None,
+    region: str = None,
     verbose: bool = True,
 ):
     """Create and configure the LangChain agent executor using ReAct pattern.
 
     Args:
-        model_id: Amazon Bedrock model ID
-        region: AWS region
+        model_id: Amazon Bedrock model ID (uses config default if None)
+        region: AWS region (uses config default if None)
         verbose: Enable verbose logging
 
     Returns:
         Tuple of (agent, checkpointer)
     """
+    # Load config and use defaults if not specified
+    config = load_config()
+    if model_id is None:
+        model_id = config.get("model_information", {}).get("model_id", "us.anthropic.claude-sonnet-4-5-20250929-v1:0")
+    if region is None:
+        region = config.get("model_information", {}).get("default_region", "us-east-1")
+
     logger.info(f"Creating agent with model {model_id} in region {region}")
 
     # Initialize language model
@@ -807,7 +660,7 @@ def _create_agent_executor(
     tools = [execute_python, list_directory, glob_search, grep_search, read_file_tool]
 
     # Build custom ReAct prompt template with system prompt
-    system_prompt = _build_system_prompt()
+    system_prompt = build_system_prompt()
 
     # Create in-memory checkpointer
     checkpointer = MemorySaver()
@@ -872,8 +725,6 @@ def _execute_agent_query(
     # Extract token usage from response
     input_tokens = 0
     output_tokens = 0
-    cache_read_tokens = 0
-    cache_write_tokens = 0
 
     # Try to extract token usage from result
     if "messages" in result:
@@ -882,22 +733,12 @@ def _execute_agent_query(
                 metadata = msg.usage_metadata
                 input_tokens += metadata.get("input_tokens", 0)
                 output_tokens += metadata.get("output_tokens", 0)
-
-                # Check for cache tokens (prompt caching)
-                if isinstance(metadata, dict):
-                    input_token_details = metadata.get("input_token_details", {})
-                    cache_read_tokens += input_token_details.get("cache_read", 0)
-                    cache_write_tokens += input_token_details.get("cache_creation", 0)
-
     total_tokens = input_tokens + output_tokens
-
     # Calculate cost
-    cost = _calculate_cost(
+    cost = calculate_cost(
         model_id,
         input_tokens,
         output_tokens,
-        cache_read_tokens,
-        cache_write_tokens,
     )
 
     # Get current run tree to add custom metadata
@@ -908,8 +749,6 @@ def _execute_agent_query(
             "latency_seconds": latency,
             "input_tokens": input_tokens,
             "output_tokens": output_tokens,
-            "cache_read_tokens": cache_read_tokens,
-            "cache_write_tokens": cache_write_tokens,
             "total_tokens": total_tokens,
             "estimated_cost_usd": cost,
         }
@@ -924,8 +763,6 @@ def _execute_agent_query(
         "latency_seconds": latency,
         "input_tokens": input_tokens,
         "output_tokens": output_tokens,
-        "cache_read_tokens": cache_read_tokens,
-        "cache_write_tokens": cache_write_tokens,
         "total_tokens": total_tokens,
         "estimated_cost_usd": cost,
     }
@@ -934,15 +771,20 @@ def _execute_agent_query(
 def _run_interactive_mode(
     agent,
     checkpointer,
-    model_id: str = DEFAULT_MODEL_ID,
+    model_id: str = None,
 ) -> None:
     """Run agent in interactive mode with streaming and LangSmith tracing.
 
     Args:
         agent: Configured agent
         checkpointer: Memory checkpointer for conversation history
-        model_id: Model ID for cost calculation
+        model_id: Model ID for cost calculation (uses config default if None)
     """
+    # Load config and use default if not specified
+    if model_id is None:
+        config = load_config()
+        model_id = config.get("model_information", {}).get("model_id", "us.anthropic.claude-sonnet-4-5-20250929-v1:0")
+
     logger.info("Starting interactive mode (type 'exit' to quit)")
 
     print("\n" + "=" * 80)
@@ -1042,18 +884,23 @@ Environment Variables:
         help="Single query to execute (if not provided, starts interactive mode)",
     )
 
+    # Load config for defaults
+    config = load_config()
+    default_model_id = config.get("model_information", {}).get("model_id", "us.anthropic.claude-sonnet-4-5-20250929-v1:0")
+    default_region = config.get("model_information", {}).get("default_region", "us-east-1")
+
     parser.add_argument(
         "--model",
         type=str,
-        default=DEFAULT_MODEL_ID,
-        help=f"Amazon Bedrock model ID (default: {DEFAULT_MODEL_ID})",
+        default=default_model_id,
+        help=f"Amazon Bedrock model ID (default: {default_model_id})",
     )
 
     parser.add_argument(
         "--region",
         type=str,
-        default=os.getenv("AWS_REGION", DEFAULT_REGION),
-        help=f"AWS region (default: {DEFAULT_REGION})",
+        default=os.getenv("AWS_REGION", default_region),
+        help=f"AWS region (default: {default_region})",
     )
 
     parser.add_argument(
@@ -1072,9 +919,11 @@ Environment Variables:
     # Validate environment
     logger.info("Validating environment")
 
-    if not Path(MCP_REGISTRY_PATH).exists():
-        logger.error(f"MCP registry not found at {MCP_REGISTRY_PATH}")
-        print(f"\nError: MCP registry not found at {MCP_REGISTRY_PATH}")
+    # Get MCP registry path from config
+    mcp_registry_path = config.get("mcp_registry", {}).get("registry_path", "mcp_registry")
+    if not Path(mcp_registry_path).exists():
+        logger.error(f"MCP registry not found at {mcp_registry_path}")
+        print(f"\nError: MCP registry not found at {mcp_registry_path}")
         print("Please ensure the mcp_registry/ directory exists in the current directory.")
         sys.exit(1)
 
