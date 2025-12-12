@@ -4,7 +4,9 @@ LangChain agent with filesystem-based MCP tool discovery using Amazon Bedrock Ag
 
 ## Overview
 
-This project implements the **Code Execution with MCP** pattern where an AI agent writes Python code that discovers and uses tools from a filesystem-organized registry. Instead of sending all tool definitions to the model (15,000+ tokens), the agent explores a directory structure and imports only what it needs, achieving **98.7% token reduction**.
+This project implements the **Code Execution with MCP** pattern where an AI agent writes Python code that discovers and uses tools from a filesystem-organized registry. Instead of sending all tool definitions to the model (15,000+ tokens), the agent explores a directory structure and imports only what it needs, achieving **90%+ token reduction**.
+
+![img](img/arch.png)
 
 ### Key Innovation
 

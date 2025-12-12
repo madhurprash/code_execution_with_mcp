@@ -297,3 +297,152 @@ During task with name 'model' and id '23e730d4-5908-354a-8305-632c21b37efe'
 2025-12-12 11:55:04,128,p96694,{code_exec_with_mcp_agent.py:270},INFO,Executing code: Explore AgentWatch repository structure and find all YAML configuration files
 2025-12-12 11:55:07,574,p96694,{code_exec_with_mcp_agent.py:388},INFO,Code execution completed successfully
 2025-12-12 11:55:07,586,p96694,{bedrock_converse.py:954},INFO,Using Bedrock Converse API to generate response
+2025-12-12 11:55:25,910,p96694,{code_exec_with_mcp_agent.py:270},INFO,Executing code: Examine the config.yaml file and other configuration files in AgentWatch
+2025-12-12 11:55:29,098,p96694,{code_exec_with_mcp_agent.py:388},INFO,Code execution completed successfully
+2025-12-12 11:55:29,110,p96694,{bedrock_converse.py:954},INFO,Using Bedrock Converse API to generate response
+2025-12-12 11:56:01,764,p96694,{run_test_runner.py:261},INFO,Results saved to /Users/madhurpt/code_exec_w_mcp/test_results/results_20251212_115030.json
+
+================================================================================
+Question 1/7 (ID: 1)
+Category: repository_search | Difficulty: easy
+================================================================================
+Q: Find all repositories owned by user madhurprash and list them with their descriptions
+--------------------------------------------------------------------------------
+A: Perfect! I successfully found all 83 repositories owned by the user "madhurprash" using the GitHub API directly. Here's a summary of what I found:
+
+## Summary for user madhurprash
+
+**Total repositories found:** 83 repositories
+
+**Key highlights:**
+- **Most popular repositories by stars:**
+  - `meta-tools-and-agents` (6 stars) - Patterns and implementations for building agents that can build tools and agents
+  - `strands-multi-agentic-system` (5 stars) - Samples on Strands SDK for building Agenti...
+
+Metrics: 52.76s | 52,518 tokens | $0.181182
+
+================================================================================
+Question 2/7 (ID: 2)
+Category: complex | Difficulty: hard
+================================================================================
+Q: Analyze the repository structure of fmbench-orchestrator and identify the main components and their purposes
+--------------------------------------------------------------------------------
+
+Error: An error occurred (ThrottlingException) when calling the Converse operation (reached max retries: 4): Too many tokens, please wait before trying again.
+
+================================================================================
+Question 3/7 (ID: 3)
+Category: repository_search | Difficulty: medium
+================================================================================
+Q: Find all repositories owned by madhurprash that are related to agent frameworks or multi-agent systems
+--------------------------------------------------------------------------------
+
+Error: An error occurred (ThrottlingException) when calling the Converse operation (reached max retries: 4): Too many tokens, please wait before trying again.
+
+================================================================================
+Question 4/7 (ID: 3)
+Category: code_search | Difficulty: hard
+================================================================================
+Q: Find all Python files that implement agent orchestration in the A2A-Multi-Agents-AgentCore repository
+--------------------------------------------------------------------------------
+
+Error: An error occurred (ThrottlingException) when calling the Converse operation (reached max retries: 4): Too many tokens, please wait before trying again.
+
+================================================================================
+Question 5/7 (ID: 4)
+Category: code_search | Difficulty: medium
+================================================================================
+Q: Search for code that uses Amazon Bedrock API calls in the meta-tools-and-agents repository
+--------------------------------------------------------------------------------
+
+Error: An error occurred (ThrottlingException) when calling the Converse operation (reached max retries: 4): Too many tokens, please wait before trying again.
+
+================================================================================
+Question 6/7 (ID: 5)
+Category: complex | Difficulty: hard
+================================================================================
+Q: Analyze the strands-multi-agentic-system repository and identify all sample implementations provided
+--------------------------------------------------------------------------------
+A: Perfect! Now I have a comprehensive understanding of the strands-multi-agentic-system repository. Let me provide you with a detailed analysis of all the sample implementations provided:
+
+## Analysis: Strands Multi-Agentic System Repository
+
+### 🏗️ **Repository Overview**
+- **Purpose**: Demonstrates a sophisticated Multi-Agent Collaboration (MAC) system for hedge fund analysis using the Strands Agents SDK
+- **Architecture**: Hierarchical multi-agent system with specialized financial analysis agen...
+
+Metrics: 78.71s | 436,048 tokens | $1.434048
+
+================================================================================
+Question 7/7 (ID: 6)
+Category: code_search | Difficulty: medium
+================================================================================
+Q: Find all configuration YAML files in the AgentWatch repository and list their purposes
+--------------------------------------------------------------------------------
+A: Perfect! Now I have a comprehensive understanding of all configuration files in the AgentWatch repository. Let me provide you with a detailed analysis:
+
+## Configuration Files Analysis: AgentWatch Repository
+
+### 📋 **Summary**
+The AgentWatch repository contains **1 primary YAML configuration file** and several supporting configuration files that work together to configure the ambient AWS monitoring agent.
+
+---
+
+## ⚙️ **YAML Configuration Files**
+
+### **1. `config.yaml` (733B)**
+
+**Purpose**: Mai...
+
+Metrics: 78.04s | 713,528 tokens | $2.312592
+
+================================================================================
+TEST SUITE SUMMARY
+================================================================================
+Total Questions: 7
+Total Time: 209.51s
+Total Tokens: 1,202,094
+Total Cost: $3.927822
+
+Average per Question:
+  Latency: 29.93s
+  Tokens: 171,728
+  Cost: $0.561117
+
+By Category:
+  code_search:
+    Questions: 1
+    Avg Latency: 78.04s
+    Avg Tokens: 713,528
+    Total Cost: $2.312592
+  complex:
+    Questions: 1
+    Avg Latency: 78.71s
+    Avg Tokens: 436,048
+    Total Cost: $1.434048
+  repository_search:
+    Questions: 1
+    Avg Latency: 52.76s
+    Avg Tokens: 52,518
+    Total Cost: $0.181182
+
+By Difficulty:
+  easy:
+    Questions: 1
+    Avg Latency: 52.76s
+    Avg Tokens: 52,518
+    Total Cost: $0.181182
+  hard:
+    Questions: 1
+    Avg Latency: 78.71s
+    Avg Tokens: 436,048
+    Total Cost: $1.434048
+  medium:
+    Questions: 1
+    Avg Latency: 78.04s
+    Avg Tokens: 713,528
+    Total Cost: $2.312592
+
+Results:
+  Successful: 3
+  Failed: 4
