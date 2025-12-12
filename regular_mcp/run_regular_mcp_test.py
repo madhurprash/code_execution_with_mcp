@@ -97,9 +97,9 @@ async def _run_test_suite_async(
         print(f"{'-'*80}")
 
         try:
-            # Execute query with timing
+            # Execute query with timing (async)
             start_time = time.time()
-            result = _execute_agent_query(agent_executor, question, config, model_id)
+            result = await _execute_agent_query(agent_executor, question, config, model_id)
             end_time = time.time()
 
             # Print response (first 500 chars)

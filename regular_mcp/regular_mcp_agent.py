@@ -313,12 +313,12 @@ async def _execute_agent_query(
     }
 
 
-def _run_interactive_mode(
+async def _run_interactive_mode_async(
     agent,
     checkpointer,
     model_id: str,
 ) -> None:
-    """Run agent in interactive mode with LangSmith tracing.
+    """Run agent in interactive mode with LangSmith tracing (async version).
 
     Args:
         agent: Configured agent
@@ -348,8 +348,9 @@ def _run_interactive_mode(
 
     while True:
         try:
-            # Get user input
-            query = input("\n>>> ").strip()
+            # Get user input (in async context, use asyncio-compatible input)
+            query = await asyncio.get_event_loop().run_in_executor(None, input, "\n>>> ")
+            query = query.strip()
 
             if not query:
                 continue
@@ -365,8 +366,8 @@ def _run_interactive_mode(
             print("Response:")
             print("-" * 80)
 
-            # Execute with tracing
-            result = _execute_agent_query(agent, query, config, model_id)
+            # Execute with tracing (async)
+            result = await _execute_agent_query(agent, query, config, model_id)
 
             # Print response
             print(result["response"])
@@ -478,31 +479,36 @@ Environment Variables:
         print(f"\nError creating agent: {e}")
         sys.exit(1)
 
-    try:
-        # Run single query or interactive mode
-        if args.query:
-            logger.info(f"Executing single query: {args.query}")
-            # Thread ID for single query
-            thread_id = "single_query_thread"
-            config = {"configurable": {"thread_id": thread_id}}
+    # Create async wrapper function
+    async def run_async():
+        try:
+            # Run single query or interactive mode
+            if args.query:
+                logger.info(f"Executing single query: {args.query}")
+                # Thread ID for single query
+                thread_id = "single_query_thread"
+                config = {"configurable": {"thread_id": thread_id}}
 
-            result = _execute_agent_query(agent, args.query, config, args.model)
-            print("\nResponse:")
-            print("-" * 80)
-            print(result["response"])
-            print()
-            print(f"Latency: {result['latency_seconds']:.2f}s")
-            if result["total_tokens"] > 0:
-                print(f"Tokens: {result['total_tokens']:,}")
-                print(f"Cost: ${result['estimated_cost_usd']:.6f}")
-        else:
-            # Run in interactive mode
-            _run_interactive_mode(agent, checkpointer, args.model)
-    finally:
-        # Cleanup MCP client
-        if mcp_client:
-            logger.info("Cleaning up MCP client")
-            # Note: MultiServerMCPClient cleanup is handled automatically
+                result = await _execute_agent_query(agent, args.query, config, args.model)
+                print("\nResponse:")
+                print("-" * 80)
+                print(result["response"])
+                print()
+                print(f"Latency: {result['latency_seconds']:.2f}s")
+                if result["total_tokens"] > 0:
+                    print(f"Tokens: {result['total_tokens']:,}")
+                    print(f"Cost: ${result['estimated_cost_usd']:.6f}")
+            else:
+                # Run in interactive mode
+                await _run_interactive_mode_async(agent, checkpointer, args.model)
+        finally:
+            # Cleanup MCP client
+            if mcp_client:
+                logger.info("Cleaning up MCP client")
+                # Note: MultiServerMCPClient cleanup is handled automatically
+
+    # Run the async function
+    asyncio.run(run_async())
 
 
 if __name__ == "__main__":

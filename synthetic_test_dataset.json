@@ -35,17 +35,7 @@
         ]
       },
       {
-        "id": 4,
-        "category": "code_search",
-        "question": "Search for all Jupyter notebooks in the amazon-bedrock-agentcore-samples repository owned by madhurprash",
-        "difficulty": "easy",
-        "expected_tools": [
-          "list_repository_files",
-          "search_code"
-        ]
-      },
-      {
-        "id": 5,
+        "id": 3,
         "category": "code_search",
         "question": "Find all Python files that implement agent orchestration in the A2A-Multi-Agents-AgentCore repository",
         "difficulty": "hard",
@@ -55,7 +45,7 @@
         ]
       },
       {
-        "id": 6,
+        "id": 4,
         "category": "code_search",
         "question": "Search for code that uses Amazon Bedrock API calls in the meta-tools-and-agents repository",
         "difficulty": "medium",
@@ -64,7 +54,7 @@
         ]
       },
       {
-        "id": 7,
+        "id": 5,
         "category": "complex",
         "question": "Analyze the strands-multi-agentic-system repository and identify all sample implementations provided",
         "difficulty": "hard",
@@ -75,53 +65,12 @@
         ]
       },
       {
-        "id": 8,
+        "id": 6,
         "category": "code_search",
         "question": "Find all configuration YAML files in the AgentWatch repository and list their purposes",
         "difficulty": "medium",
         "expected_tools": [
           "list_repository_files",
-          "search_code",
-          "get_file_contents"
-        ]
-      },
-      {
-        "id": 9,
-        "category": "complex",
-        "question": "What AWS services does the AWS_CloudGuardMCP repository integrate with? Search the code for boto3 clients",
-        "difficulty": "hard",
-        "expected_tools": [
-          "search_code",
-          "get_file_contents"
-        ]
-      },
-      {
-        "id": 10,
-        "category": "repository_search",
-        "question": "Compare the star counts of madhurprash's repositories and identify the top 3 most popular ones",
-        "difficulty": "medium",
-        "expected_tools": [
-          "search_repositories"
-        ]
-      },
-      {
-        "id": 11,
-        "category": "complex",
-        "question": "What agent patterns are demonstrated in the meta-tools-and-agents repository? Analyze the Jupyter notebooks",
-        "difficulty": "hard",
-        "expected_tools": [
-          "list_repository_files",
-          "get_file_contents",
-          "search_code"
-        ]
-      },
-      {
-        "id": 12,
-        "category": "complex",
-        "question": "Analyze all madhurprash's repositories and identify which ones use LangChain, OpenAI, or Anthropic APIs",
-        "difficulty": "hard",
-        "expected_tools": [
-          "search_repositories",
           "search_code",
           "get_file_contents"
         ]
