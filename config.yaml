@@ -8,7 +8,7 @@ general:
 # Model configuration
 model_information:
   # Amazon Bedrock model configuration
-  model_id: "us.anthropic.claude-sonnet-4-20250514-v1:0"
+  model_id: "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
   # AWS region for Bedrock
   default_region: "us-west-2"
   # Inference parameters can be added here if needed in the future
@@ -30,7 +30,7 @@ mcp_registry:
 # Code Interpreter configuration
 code_interpreter:
   # Name for the code interpreter instance
-  name: "mcp_code_execnewone1"
+  name: "mcp_code_execnewone8"
   # Description of the code interpreter's purpose
   description: "Code Interpreter for MCP tool discovery and execution"
 

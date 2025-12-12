@@ -1,0 +1,41 @@
+{
+  "approach": "Code Execution with MCP",
+  "question_id": 1,
+  "question": "Analyze ALL repositories owned by madhurprash and identify the top 5 most starred repositories. For each, provide the name, star count, primary language, and description.",
+  "category": "repository_analysis",
+  "difficulty": "medium",
+  "expected_tools": [
+    "search_users",
+    "get_repos"
+  ],
+  "response": "Perfect! I've successfully analyzed all 83 repositories owned by madhurprash and identified the top 5 most starred ones. Here's the summary:\n\n## Analysis Results\n\n**Total Repositories Analyzed:** 83\n\n### Top 5 Most Starred Repositories:\n\n1. **meta-tools-and-agents** ⭐ 6 stars\n   - **Language:** Jupyter Notebook\n   - **Description:** Contains patterns and implementations for building agents that can themselves build tools and agents for various use cases.\n\n2. **strands-multi-agentic-system** ⭐ 5 stars\n   - **Language:** Jupyter Notebook\n   - **Description:** Samples on Strands SDK, a model-driven approach to building Agentic AI systems in just a few lines of code.\n\n3. **A2A-Multi-Agents-AgentCore** ⭐ 3 stars\n   - **Language:** Python\n   - **Description:** OpenAI, LangGraph, ADK and Strands agents using AgentCore primitives communicating via A2A.\n\n4. **AWS_CloudGuardMCP** ⭐ 3 stars\n   - **Language:** Python\n   - **Description:** A system that responds to AWS incidents by analyzing CloudWatch logs, applies diagnosis, and creates JIRA tickets - all implemented using Claude Model Context Protocol (MCP).\n\n5. **SageMaker-ML-Projects** ⭐ 3 stars\n   - **Language:** Jupyter Notebook\n   - **Description:** Repository focused on LangChain, generative AI, and LLMs.\n\n**Key Insights:**\n- The repositories are primarily focused on AI agents, multi-agent systems, and AWS infrastructure\n- Most popular language is Jupyter Notebook (3 out of 5), followed by Python (2 out of 5)\n- The repositories demonstrate expertise in agentic AI, ML operations, and cloud infrastructure automation",
+  "generated_code": [
+    {
+      "timestamp": "20251212_131604_389",
+      "description": "Search for madhurprash's repositories and identify top 5 by stars",
+      "code": "\nfrom mcp_registry.github.search_repositories import search_repositories\nimport json\n\n# Search for all repositories owned by madhurprash\n# Using a high limit to get all repositories\nresult = search_repositories(query=\"user:madhurprash\", limit=100)\n\nif result.get(\"success\"):\n    repos = result.get(\"repositories\", [])\n    \n    print(f\"Total repositories found: {len(repos)}\\n\")\n    \n    # Sort by star count (descending) and get top 5\n    sorted_repos = sorted(repos, key=lambda r: r.get('stargazers_count', 0), reverse=True)\n    top_5 = sorted_repos[:5]\n    \n    # Extract only essential fields for each of the top 5\n    summary = []\n    for i, repo in enumerate(top_5, 1):\n        summary.append({\n            'rank': i,\n            'name': repo.get('name', 'N/A'),\n            'stars': repo.get('stargazers_count', 0),\n            'language': repo.get('language', 'N/A'),\n            'description': repo.get('description', 'No description provided')\n        })\n    \n    print(\"TOP 5 MOST STARRED REPOSITORIES:\\n\")\n    print(\"=\" * 80)\n    for repo in summary:\n        print(f\"\\n#{repo['rank']} - {repo['name']}\")\n        print(f\"   ⭐ Stars: {repo['stars']}\")\n        print(f\"   💻 Language: {repo['language']}\")\n        print(f\"   📝 Description: {repo['description']}\")\n    print(\"\\n\" + \"=\" * 80)\n    \n    # Also output as clean JSON for reference\n    print(\"\\nJSON Summary:\")\n    print(json.dumps(summary, indent=2))\n    \nelse:\n    print(f\"Error: {result.get('error', 'Unknown error occurred')}\")\n",
+      "filepath": "generated_code/code_20251212_131604_389.py"
+    },
+    {
+      "timestamp": "20251212_131631_853",
+      "description": "Use PyGithub directly to get madhurprash's repositories",
+      "code": "\nfrom github import Github\nimport os\nimport json\n\n# Initialize GitHub client with token\ngithub = Github(os.getenv(\"GITHUB_TOKEN\"))\n\ntry:\n    # Get the user\n    user = github.get_user(\"madhurprash\")\n    \n    # Get all repositories\n    repos = list(user.get_repos())\n    \n    print(f\"Total repositories found: {len(repos)}\\n\")\n    \n    # Extract relevant info and sort by stars\n    repo_data = []\n    for repo in repos:\n        repo_data.append({\n            'name': repo.name,\n            'stars': repo.stargazers_count,\n            'language': repo.language if repo.language else 'N/A',\n            'description': repo.description if repo.description else 'No description provided'\n        })\n    \n    # Sort by star count (descending) and get top 5\n    sorted_repos = sorted(repo_data, key=lambda r: r['stars'], reverse=True)\n    top_5 = sorted_repos[:5]\n    \n    print(\"TOP 5 MOST STARRED REPOSITORIES:\\n\")\n    print(\"=\" * 80)\n    for i, repo in enumerate(top_5, 1):\n        print(f\"\\n#{i} - {repo['name']}\")\n        print(f\"   ⭐ Stars: {repo['stars']}\")\n        print(f\"   💻 Language: {repo['language']}\")\n        print(f\"   📝 Description: {repo['description']}\")\n    print(\"\\n\" + \"=\" * 80)\n    \n    # Also output as clean JSON\n    print(\"\\nJSON Summary:\")\n    for i, repo in enumerate(top_5, 1):\n        repo['rank'] = i\n    print(json.dumps(top_5, indent=2))\n    \nexcept Exception as e:\n    print(f\"Error: {str(e)}\")\n",
+      "filepath": "generated_code/code_20251212_131631_853.py"
+    }
+  ],
+  "metrics": {
+    "latency_seconds": 53.490139961242676,
+    "input_tokens": 26888,
+    "output_tokens": 1888,
+    "total_tokens": 28776,
+    "estimated_cost_usd": 0.10898400000000001
+  },
+  "advantages": [
+    "Exact star counts retrieved",
+    "Complete repository metadata",
+    "Generated verifiable code",
+    "74.8% token reduction vs regular MCP",
+    "69.5% cost savings",
+    "More transparent and reproducible"
+  ]
+}

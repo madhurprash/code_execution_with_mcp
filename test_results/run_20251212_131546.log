@@ -1,0 +1,1658 @@
+2025-12-12 13:15:47,754,p7685,{run_test_runner.py:253},INFO,Loading test dataset from /Users/madhurpt/code_exec_w_mcp/synthetic_test_dataset.json
+2025-12-12 13:15:47,754,p7685,{run_test_runner.py:257},INFO,Loaded 10 test questions
+2025-12-12 13:15:47,754,p7685,{run_test_runner.py:260},INFO,Creating agent executor
+2025-12-12 13:15:47,756,p7685,{code_exec_with_mcp_agent.py:736},INFO,Creating agent with model us.anthropic.claude-sonnet-4-5-20250929-v1:0 in region us-west-2
+2025-12-12 13:15:47,768,p7685,{credentials.py:1392},INFO,Found credentials in shared credentials file: ~/.aws/credentials
+2025-12-12 13:15:47,896,p7685,{utils.py:236},INFO,Loading system prompt from system_prompts/code_exec_prompt.txt
+2025-12-12 13:15:47,900,p7685,{code_exec_with_mcp_agent.py:760},INFO,Agent executor created successfully with in-memory checkpointer
+2025-12-12 13:15:47,900,p7685,{run_test_runner.py:269},INFO,Starting test suite
+2025-12-12 13:15:47,910,p7685,{bedrock_converse.py:954},INFO,Using Bedrock Converse API to generate response
+2025-12-12 13:15:50,723,p7685,{code_exec_with_mcp_agent.py:508},INFO,Listing directory: mcp_registry
+2025-12-12 13:15:50,730,p7685,{bedrock_converse.py:954},INFO,Using Bedrock Converse API to generate response
+2025-12-12 13:15:53,336,p7685,{code_exec_with_mcp_agent.py:558},INFO,Glob search: *.py in mcp_registry/github
+2025-12-12 13:15:53,347,p7685,{bedrock_converse.py:954},INFO,Using Bedrock Converse API to generate response
+2025-12-12 13:15:56,268,p7685,{code_exec_with_mcp_agent.py:674},INFO,Reading file: mcp_registry/github/search_repositories.py
+2025-12-12 13:15:56,277,p7685,{bedrock_converse.py:954},INFO,Using Bedrock Converse API to generate response
+2025-12-12 13:16:04,389,p7685,{code_exec_with_mcp_agent.py:352},INFO,Executing code: Search for madhurprash's repositories and identify top 5 by stars
+2025-12-12 13:16:04,390,p7685,{code_exec_with_mcp_agent.py:291},INFO,Generated code saved to: generated_code/code_20251212_131604_389.py
+2025-12-12 13:16:04,398,p7685,{code_exec_with_mcp_agent.py:103},INFO,Creating boto3 clients for Code Interpreter
+2025-12-12 13:16:04,412,p7685,{code_exec_with_mcp_agent.py:106},INFO,Boto3 clients created successfully
+2025-12-12 13:16:04,412,p7685,{code_exec_with_mcp_agent.py:116},INFO,Creating Code Interpreter
+2025-12-12 13:16:04,883,p7685,{code_exec_with_mcp_agent.py:131},INFO,Created new Code Interpreter: mcp_code_execnewone8-8IpO6HeXey
+2025-12-12 13:16:04,884,p7685,{code_exec_with_mcp_agent.py:163},INFO,Checking for existing active sessions...
+2025-12-12 13:16:05,248,p7685,{code_exec_with_mcp_agent.py:180},INFO,No existing READY sessions found, starting new session
+2025-12-12 13:16:06,116,p7685,{code_exec_with_mcp_agent.py:192},INFO,Started new session: 01KC9WDXYJA4PX02YV3GDRZCJ0
+2025-12-12 13:16:06,116,p7685,{code_exec_with_mcp_agent.py:368},INFO,Installing Node.js in sandbox for MCP servers
+2025-12-12 13:16:06,116,p7685,{code_exec_with_mcp_agent.py:374},INFO,Running: apt-get update && apt-get install -y curl...
+2025-12-12 13:16:06,366,p7685,{code_exec_with_mcp_agent.py:377},WARNING,Command had issues: {'content': [{'type': 'text', 'text': '/bin/sh: line 1: apt-get: command not found\r\n'}], 'structuredContent': {'stdout': '', 'stderr': '/bin/sh: line 1: apt-get: command not found\r\n', 'exitCode': 127, 'executionTime': 0.07722830772399902}, 'isError': True}
+2025-12-12 13:16:06,366,p7685,{code_exec_with_mcp_agent.py:374},INFO,Running: curl -o- https://raw.githubusercontent.com/nvm-sh/...
+2025-12-12 13:16:07,012,p7685,{code_exec_with_mcp_agent.py:374},INFO,Running: export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh"...
+2025-12-12 13:16:11,545,p7685,{code_exec_with_mcp_agent.py:389},INFO,Node.js installed successfully: v24.12.0
+11.6.2
+
+2025-12-12 13:16:11,545,p7685,{code_exec_with_mcp_agent.py:399},INFO,Uploading MCP registry files to sandbox
+2025-12-12 13:16:11,545,p7685,{utils.py:186},INFO,Collecting MCP registry files for upload
+2025-12-12 13:16:11,557,p7685,{utils.py:221},INFO,Collected 26 files for upload
+2025-12-12 13:16:12,048,p7685,{code_exec_with_mcp_agent.py:405},INFO,Successfully uploaded 26 files to sandbox
+2025-12-12 13:16:12,048,p7685,{code_exec_with_mcp_agent.py:418},INFO,Installing MCP dependencies in sandbox
+2025-12-12 13:16:12,048,p7685,{code_exec_with_mcp_agent.py:422},INFO,Installing fastmcp...
+2025-12-12 13:16:19,277,p7685,{code_exec_with_mcp_agent.py:422},INFO,Installing slack-sdk...
+2025-12-12 13:16:20,745,p7685,{code_exec_with_mcp_agent.py:422},INFO,Installing PyGithub...
+2025-12-12 13:16:22,246,p7685,{code_exec_with_mcp_agent.py:422},INFO,Installing pydantic...
+2025-12-12 13:16:23,359,p7685,{code_exec_with_mcp_agent.py:436},INFO,All dependencies installed successfully
+2025-12-12 13:16:23,359,p7685,{code_exec_with_mcp_agent.py:442},INFO,Initializing environment variables in code interpreter session
+2025-12-12 13:16:23,359,p7685,{code_exec_with_mcp_agent.py:457},INFO,Environment variables initialized
+2025-12-12 13:16:24,918,p7685,{code_exec_with_mcp_agent.py:473},INFO,Code execution completed successfully
+2025-12-12 13:16:24,963,p7685,{bedrock_converse.py:954},INFO,Using Bedrock Converse API to generate response
+2025-12-12 13:16:31,852,p7685,{code_exec_with_mcp_agent.py:352},INFO,Executing code: Use PyGithub directly to get madhurprash's repositories
+2025-12-12 13:16:31,854,p7685,{code_exec_with_mcp_agent.py:291},INFO,Generated code saved to: generated_code/code_20251212_131631_853.py
+2025-12-12 13:16:34,293,p7685,{code_exec_with_mcp_agent.py:473},INFO,Code execution completed successfully
+2025-12-12 13:16:34,308,p7685,{bedrock_converse.py:954},INFO,Using Bedrock Converse API to generate response
+2025-12-12 13:16:41,397,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 1: 2,901 in / 92 out = 2,993 total (cumulative: 2,993) $0.010083
+2025-12-12 13:16:41,397,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 2: 3,220 in / 78 out = 3,298 total (cumulative: 6,291) $0.010830
+2025-12-12 13:16:41,397,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 3: 3,599 in / 98 out = 3,697 total (cumulative: 9,988) $0.012267
+2025-12-12 13:16:41,397,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 4: 3,960 in / 603 out = 4,563 total (cumulative: 14,551) $0.020925
+2025-12-12 13:16:41,397,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 5: 5,214 in / 567 out = 5,781 total (cumulative: 20,332) $0.024147
+2025-12-12 13:16:41,397,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 6: 7,994 in / 450 out = 8,444 total (cumulative: 28,776) $0.030732
+2025-12-12 13:16:41,397,p7685,{code_exec_with_mcp_agent.py:884},INFO,Query completed: latency=53.49s, tokens=28,776, cost=$0.108984
+2025-12-12 13:16:41,397,p7685,{code_exec_with_mcp_agent.py:891},WARNING,⚠️  HIGH TOKEN USAGE: 28,776 tokens used! Consider filtering data in code execution before returning results.
+2025-12-12 13:16:43,418,p7685,{bedrock_converse.py:954},INFO,Using Bedrock Converse API to generate response
+2025-12-12 13:16:51,006,p7685,{code_exec_with_mcp_agent.py:352},INFO,Executing code: Categorize all madhurprash repositories by programming language
+2025-12-12 13:16:51,007,p7685,{code_exec_with_mcp_agent.py:291},INFO,Generated code saved to: generated_code/code_20251212_131651_006.py
+2025-12-12 13:16:53,393,p7685,{code_exec_with_mcp_agent.py:473},INFO,Code execution completed successfully
+2025-12-12 13:16:53,409,p7685,{bedrock_converse.py:954},INFO,Using Bedrock Converse API to generate response
+2025-12-12 13:17:01,483,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 1: 2,901 in / 92 out = 2,993 total (cumulative: 2,993) $0.010083
+2025-12-12 13:17:01,484,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 2: 3,220 in / 78 out = 3,298 total (cumulative: 6,291) $0.010830
+2025-12-12 13:17:01,484,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 3: 3,599 in / 98 out = 3,697 total (cumulative: 9,988) $0.012267
+2025-12-12 13:17:01,484,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 4: 3,960 in / 603 out = 4,563 total (cumulative: 14,551) $0.020925
+2025-12-12 13:17:01,484,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 5: 5,214 in / 567 out = 5,781 total (cumulative: 20,332) $0.024147
+2025-12-12 13:17:01,484,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 6: 7,994 in / 450 out = 8,444 total (cumulative: 28,776) $0.030732
+2025-12-12 13:17:01,484,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 7: 8,485 in / 593 out = 9,078 total (cumulative: 37,854) $0.034350
+2025-12-12 13:17:01,484,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 8: 10,379 in / 484 out = 10,863 total (cumulative: 48,717) $0.038397
+2025-12-12 13:17:01,484,p7685,{code_exec_with_mcp_agent.py:884},INFO,Query completed: latency=18.08s, tokens=48,717, cost=$0.181731
+2025-12-12 13:17:01,484,p7685,{code_exec_with_mcp_agent.py:891},WARNING,⚠️  HIGH TOKEN USAGE: 48,717 tokens used! Consider filtering data in code execution before returning results.
+2025-12-12 13:17:03,504,p7685,{bedrock_converse.py:954},INFO,Using Bedrock Converse API to generate response
+2025-12-12 13:17:16,486,p7685,{code_exec_with_mcp_agent.py:352},INFO,Executing code: Identify agent-related repositories from madhurprash's account
+2025-12-12 13:17:16,487,p7685,{code_exec_with_mcp_agent.py:291},INFO,Generated code saved to: generated_code/code_20251212_131716_486.py
+2025-12-12 13:22:23,189,p7685,{utils.py:175},ERROR,Error calling tool executeCode: Read timeout on endpoint URL: "https://bedrock-agentcore.us-west-2.amazonaws.com/code-interpreters/mcp_code_execnewone8-8IpO6HeXey/tools/invoke"
+Traceback (most recent call last):
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/urllib3/connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/http/client.py", line 1423, in getresponse
+    response.begin()
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/socket.py", line 707, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/ssl.py", line 1252, in recv_into
+    return self.read(nbytes, buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/ssl.py", line 1104, in read
+    return self._sslobj.read(len, buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/botocore/httpsession.py", line 465, in send
+    urllib_response = conn.urlopen(
+                      ^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/urllib3/util/retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 536, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 367, in _raise_timeout
+    raise ReadTimeoutError(
+urllib3.exceptions.ReadTimeoutError: AWSHTTPSConnectionPool(host='bedrock-agentcore.us-west-2.amazonaws.com', port=443): Read timed out. (read timeout=60)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/madhurpt/code_exec_w_mcp/utils.py", line 159, in call_tool
+    response = _dp_client.invoke_code_interpreter(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/botocore/client.py", line 602, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/botocore/client.py", line 1060, in _make_api_call
+    http, parsed_response = self._make_request(
+                            ^^^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/botocore/client.py", line 1084, in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/botocore/endpoint.py", line 119, in make_request
+    return self._send_request(request_dict, operation_model)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/botocore/endpoint.py", line 200, in _send_request
+    while self._needs_retry(
+          ^^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/botocore/endpoint.py", line 360, in _needs_retry
+    responses = self._event_emitter.emit(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/botocore/hooks.py", line 412, in emit
+    return self._emitter.emit(aliased_event_name, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/botocore/hooks.py", line 256, in emit
+    return self._emit(event_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/botocore/hooks.py", line 239, in _emit
+    response = handler(**kwargs)
+               ^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/botocore/retryhandler.py", line 207, in __call__
+    if self._checker(**checker_kwargs):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/botocore/retryhandler.py", line 284, in __call__
+    should_retry = self._should_retry(
+                   ^^^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/botocore/retryhandler.py", line 320, in _should_retry
+    return self._checker(attempt_number, response, caught_exception)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/botocore/retryhandler.py", line 363, in __call__
+    checker_response = checker(
+                       ^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/botocore/retryhandler.py", line 247, in __call__
+    return self._check_caught_exception(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/botocore/retryhandler.py", line 416, in _check_caught_exception
+    raise caught_exception
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/botocore/endpoint.py", line 279, in _do_get_response
+    http_response = self._send(request)
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/botocore/endpoint.py", line 383, in _send
+    return self.http_session.send(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/botocore/httpsession.py", line 502, in send
+    raise ReadTimeoutError(endpoint_url=request.url, error=e)
+botocore.exceptions.ReadTimeoutError: Read timeout on endpoint URL: "https://bedrock-agentcore.us-west-2.amazonaws.com/code-interpreters/mcp_code_execnewone8-8IpO6HeXey/tools/invoke"
+2025-12-12 13:22:23,206,p7685,{code_exec_with_mcp_agent.py:476},ERROR,Code execution failed: {'isError': True, 'content': [{'text': 'Tool execution error: Read timeout on endpoint URL: "https://bedrock-agentcore.us-west-2.amazonaws.com/code-interpreters/mcp_code_execnewone8-8IpO6HeXey/tools/invoke"'}]}
+2025-12-12 13:22:23,224,p7685,{bedrock_converse.py:954},INFO,Using Bedrock Converse API to generate response
+2025-12-12 13:22:30,477,p7685,{code_exec_with_mcp_agent.py:352},INFO,Executing code: Identify agent-related repositories efficiently
+2025-12-12 13:22:30,479,p7685,{code_exec_with_mcp_agent.py:291},INFO,Generated code saved to: generated_code/code_20251212_132230_478.py
+2025-12-12 13:22:43,707,p7685,{code_exec_with_mcp_agent.py:473},INFO,Code execution completed successfully
+2025-12-12 13:22:43,722,p7685,{bedrock_converse.py:954},INFO,Using Bedrock Converse API to generate response
+2025-12-12 13:22:56,388,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 1: 2,901 in / 92 out = 2,993 total (cumulative: 2,993) $0.010083
+2025-12-12 13:22:56,388,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 2: 3,220 in / 78 out = 3,298 total (cumulative: 6,291) $0.010830
+2025-12-12 13:22:56,388,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 3: 3,599 in / 98 out = 3,697 total (cumulative: 9,988) $0.012267
+2025-12-12 13:22:56,388,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 4: 3,960 in / 603 out = 4,563 total (cumulative: 14,551) $0.020925
+2025-12-12 13:22:56,388,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 5: 5,214 in / 567 out = 5,781 total (cumulative: 20,332) $0.024147
+2025-12-12 13:22:56,388,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 6: 7,994 in / 450 out = 8,444 total (cumulative: 28,776) $0.030732
+2025-12-12 13:22:56,388,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 7: 8,485 in / 593 out = 9,078 total (cumulative: 37,854) $0.034350
+2025-12-12 13:22:56,388,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 8: 10,379 in / 484 out = 10,863 total (cumulative: 48,717) $0.038397
+2025-12-12 13:22:56,388,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 9: 10,920 in / 1,239 out = 12,159 total (cumulative: 60,876) $0.051345
+2025-12-12 13:22:56,388,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 10: 12,246 in / 791 out = 13,037 total (cumulative: 73,913) $0.048603
+2025-12-12 13:22:56,388,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 11: 17,394 in / 1,075 out = 18,469 total (cumulative: 92,382) $0.068307
+2025-12-12 13:22:56,388,p7685,{code_exec_with_mcp_agent.py:884},INFO,Query completed: latency=352.90s, tokens=92,382, cost=$0.349986
+2025-12-12 13:22:56,389,p7685,{code_exec_with_mcp_agent.py:891},WARNING,⚠️  HIGH TOKEN USAGE: 92,382 tokens used! Consider filtering data in code execution before returning results.
+2025-12-12 13:22:58,412,p7685,{bedrock_converse.py:954},INFO,Using Bedrock Converse API to generate response
+2025-12-12 13:23:42,071,p7685,{code_exec_with_mcp_agent.py:352},INFO,Executing code: Analyze madhurprash repositories to identify forks vs originals
+2025-12-12 13:23:42,072,p7685,{code_exec_with_mcp_agent.py:291},INFO,Generated code saved to: generated_code/code_20251212_132342_072.py
+2025-12-12 13:24:05,520,p7685,{code_exec_with_mcp_agent.py:473},INFO,Code execution completed successfully
+2025-12-12 13:24:05,543,p7685,{bedrock_converse.py:954},INFO,Using Bedrock Converse API to generate response
+2025-12-12 13:24:17,581,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 1: 2,901 in / 92 out = 2,993 total (cumulative: 2,993) $0.010083
+2025-12-12 13:24:17,581,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 2: 3,220 in / 78 out = 3,298 total (cumulative: 6,291) $0.010830
+2025-12-12 13:24:17,581,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 3: 3,599 in / 98 out = 3,697 total (cumulative: 9,988) $0.012267
+2025-12-12 13:24:17,581,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 4: 3,960 in / 603 out = 4,563 total (cumulative: 14,551) $0.020925
+2025-12-12 13:24:17,581,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 5: 5,214 in / 567 out = 5,781 total (cumulative: 20,332) $0.024147
+2025-12-12 13:24:17,581,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 6: 7,994 in / 450 out = 8,444 total (cumulative: 28,776) $0.030732
+2025-12-12 13:24:17,581,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 7: 8,485 in / 593 out = 9,078 total (cumulative: 37,854) $0.034350
+2025-12-12 13:24:17,581,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 8: 10,379 in / 484 out = 10,863 total (cumulative: 48,717) $0.038397
+2025-12-12 13:24:17,581,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 9: 10,920 in / 1,239 out = 12,159 total (cumulative: 60,876) $0.051345
+2025-12-12 13:24:17,581,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 10: 12,246 in / 791 out = 13,037 total (cumulative: 73,913) $0.048603
+2025-12-12 13:24:17,581,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 11: 17,394 in / 1,075 out = 18,469 total (cumulative: 92,382) $0.068307
+2025-12-12 13:24:17,581,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 12: 18,519 in / 1,278 out = 19,797 total (cumulative: 112,179) $0.074727
+2025-12-12 13:24:17,582,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 13: 22,660 in / 809 out = 23,469 total (cumulative: 135,648) $0.080115
+2025-12-12 13:24:17,582,p7685,{code_exec_with_mcp_agent.py:884},INFO,Query completed: latency=79.18s, tokens=135,648, cost=$0.504828
+2025-12-12 13:24:17,582,p7685,{code_exec_with_mcp_agent.py:891},WARNING,⚠️  HIGH TOKEN USAGE: 135,648 tokens used! Consider filtering data in code execution before returning results.
+2025-12-12 13:24:19,602,p7685,{bedrock_converse.py:954},INFO,Using Bedrock Converse API to generate response
+2025-12-12 13:24:35,502,p7685,{code_exec_with_mcp_agent.py:352},INFO,Executing code: Scan madhurprash repositories for AWS and Bedrock related projects
+2025-12-12 13:24:35,504,p7685,{code_exec_with_mcp_agent.py:291},INFO,Generated code saved to: generated_code/code_20251212_132435_502.py
+
+================================================================================
+Question 1/10 (ID: 1)
+Category: repository_analysis | Difficulty: medium
+================================================================================
+Q: Analyze ALL repositories owned by madhurprash and identify the top 5 most starred repositories. For each, provide the name, star count, primary language, and description.
+--------------------------------------------------------------------------------
+
+================================================================================
+GENERATED CODE
+Description: Search for madhurprash's repositories and identify top 5 by stars
+================================================================================
+
+from mcp_registry.github.search_repositories import search_repositories
+import json
+
+# Search for all repositories owned by madhurprash
+# Using a high limit to get all repositories
+result = search_repositories(query="user:madhurprash", limit=100)
+
+if result.get("success"):
+    repos = result.get("repositories", [])
+    
+    print(f"Total repositories found: {len(repos)}\n")
+    
+    # Sort by star count (descending) and get top 5
+    sorted_repos = sorted(repos, key=lambda r: r.get('stargazers_count', 0), reverse=True)
+    top_5 = sorted_repos[:5]
+    
+    # Extract only essential fields for each of the top 5
+    summary = []
+    for i, repo in enumerate(top_5, 1):
+        summary.append({
+            'rank': i,
+            'name': repo.get('name', 'N/A'),
+            'stars': repo.get('stargazers_count', 0),
+            'language': repo.get('language', 'N/A'),
+            'description': repo.get('description', 'No description provided')
+        })
+    
+    print("TOP 5 MOST STARRED REPOSITORIES:\n")
+    print("=" * 80)
+    for repo in summary:
+        print(f"\n#{repo['rank']} - {repo['name']}")
+        print(f"   ⭐ Stars: {repo['stars']}")
+        print(f"   💻 Language: {repo['language']}")
+        print(f"   📝 Description: {repo['description']}")
+    print("\n" + "=" * 80)
+    
+    # Also output as clean JSON for reference
+    print("\nJSON Summary:")
+    print(json.dumps(summary, indent=2))
+    
+else:
+    print(f"Error: {result.get('error', 'Unknown error occurred')}")
+
+================================================================================
+
+
+================================================================================
+GENERATED CODE
+Description: Use PyGithub directly to get madhurprash's repositories
+================================================================================
+
+from github import Github
+import os
+import json
+
+# Initialize GitHub client with token
+github = Github(os.getenv("GITHUB_TOKEN"))
+
+try:
+    # Get the user
+    user = github.get_user("madhurprash")
+    
+    # Get all repositories
+    repos = list(user.get_repos())
+    
+    print(f"Total repositories found: {len(repos)}\n")
+    
+    # Extract relevant info and sort by stars
+    repo_data = []
+    for repo in repos:
+        repo_data.append({
+            'name': repo.name,
+            'stars': repo.stargazers_count,
+            'language': repo.language if repo.language else 'N/A',
+            'description': repo.description if repo.description else 'No description provided'
+        })
+    
+    # Sort by star count (descending) and get top 5
+    sorted_repos = sorted(repo_data, key=lambda r: r['stars'], reverse=True)
+    top_5 = sorted_repos[:5]
+    
+    print("TOP 5 MOST STARRED REPOSITORIES:\n")
+    print("=" * 80)
+    for i, repo in enumerate(top_5, 1):
+        print(f"\n#{i} - {repo['name']}")
+        print(f"   ⭐ Stars: {repo['stars']}")
+        print(f"   💻 Language: {repo['language']}")
+        print(f"   📝 Description: {repo['description']}")
+    print("\n" + "=" * 80)
+    
+    # Also output as clean JSON
+    print("\nJSON Summary:")
+    for i, repo in enumerate(top_5, 1):
+        repo['rank'] = i
+    print(json.dumps(top_5, indent=2))
+    
+except Exception as e:
+    print(f"Error: {str(e)}")
+
+================================================================================
+
+A: Perfect! I've successfully analyzed all 83 repositories owned by madhurprash and identified the top 5 most starred ones. Here's the summary:
+
+## Analysis Results
+
+**Total Repositories Analyzed:** 83
+
+### Top 5 Most Starred Repositories:
+
+1. **meta-tools-and-agents** ⭐ 6 stars
+   - **Language:** Jupyter Notebook
+   - **Description:** Contains patterns and implementations for building agents that can themselves build tools and agents for various use cases.
+
+2. **strands-multi-agentic-system** ⭐ 5 ...
+
+Metrics: 53.49s | 28,776 tokens | $0.108984
+Generated Code: 2 code snippet(s)
+
+================================================================================
+Question 2/10 (ID: 2)
+Category: repository_analysis | Difficulty: medium
+================================================================================
+Q: Examine ALL repositories owned by madhurprash and categorize them by primary programming language. Return a summary showing each language and how many repos use it, sorted by count descending.
+--------------------------------------------------------------------------------
+
+================================================================================
+GENERATED CODE
+Description: Categorize all madhurprash repositories by programming language
+================================================================================
+
+from github import Github
+import os
+from collections import Counter
+import json
+
+# Initialize GitHub client
+github = Github(os.getenv("GITHUB_TOKEN"))
+
+try:
+    # Get the user
+    user = github.get_user("madhurprash")
+    
+    # Get all repositories
+    repos = list(user.get_repos())
+    
+    print(f"Total repositories analyzed: {len(repos)}\n")
+    
+    # Extract languages from all repositories
+    languages = []
+    for repo in repos:
+        lang = repo.language if repo.language else "No Language Specified"
+        languages.append(lang)
+    
+    # Count occurrences of each language
+    language_counts = Counter(languages)
+    
+    # Sort by count (descending)
+    sorted_languages = sorted(language_counts.items(), key=lambda x: x[1], reverse=True)
+    
+    print("REPOSITORY BREAKDOWN BY PROGRAMMING LANGUAGE")
+    print("=" * 70)
+    print(f"{'Language':<30} {'Count':<10} {'Percentage':<10}")
+    print("=" * 70)
+    
+    for lang, count in sorted_languages:
+        percentage = (count / len(repos)) * 100
+        print(f"{lang:<30} {count:<10} {percentage:>6.1f}%")
+    
+    print("=" * 70)
+    print(f"{'TOTAL':<30} {len(repos):<10} {'100.0%':>7}")
+    print("=" * 70)
+    
+    # Create JSON summary
+    summary = []
+    for lang, count in sorted_languages:
+        summary.append({
+            'language': lang,
+            'repository_count': count,
+            'percentage': round((count / len(repos)) * 100, 1)
+        })
+    
+    print("\n\nJSON Summary:")
+    print(json.dumps(summary, indent=2))
+    
+except Exception as e:
+    print(f"Error: {str(e)}")
+
+================================================================================
+
+A: Perfect! I've analyzed all 83 repositories owned by madhurprash and categorized them by programming language. Here's the complete breakdown:
+
+## Repository Language Analysis
+
+**Total Repositories Analyzed:** 83
+
+### Language Distribution (Sorted by Count):
+
+| Rank | Language | Repository Count | Percentage |
+|------|----------|------------------|------------|
+| 1 | **Python** | 29 | 34.9% |
+| 2 | **No Language Specified** | 26 | 31.3% |
+| 3 | **Jupyter Notebook** | 22 | 26.5% |
+| 4 | **HTML** | ...
+
+Metrics: 18.08s | 48,717 tokens | $0.181731
+Generated Code: 1 code snippet(s)
+
+================================================================================
+Question 3/10 (ID: 3)
+Category: repository_analysis | Difficulty: medium
+================================================================================
+Q: From ALL madhurprash repositories, identify those specifically related to 'agents' or 'multi-agent systems' by analyzing repository names, descriptions, and topics. Return only the top 10 most relevant with their names, descriptions, and star counts.
+--------------------------------------------------------------------------------
+
+================================================================================
+GENERATED CODE
+Description: Identify agent-related repositories from madhurprash's account
+================================================================================
+
+from github import Github
+import os
+import json
+import re
+
+# Initialize GitHub client
+github = Github(os.getenv("GITHUB_TOKEN"))
+
+try:
+    # Get the user
+    user = github.get_user("madhurprash")
+    
+    # Get all repositories
+    repos = list(user.get_repos())
+    
+    print(f"Total repositories analyzed: {len(repos)}\n")
+    
+    # Keywords to search for (case insensitive)
+    agent_keywords = [
+        'agent', 'agents', 'multi-agent', 'multiagent', 'agentic',
+        'autonomous', 'orchestration', 'workflow', 'crew', 'swarm'
+    ]
+    
+    # Score and filter repositories
+    agent_repos = []
+    
+    for repo in repos:
+        score = 0
+        matched_keywords = []
+        
+        # Get repo data
+        name = repo.name.lower() if repo.name else ""
+        description = repo.description.lower() if repo.description else ""
+        topics = [t.lower() for t in repo.get_topics()] if repo.get_topics() else []
+        
+        # Check name
+        for keyword in agent_keywords:
+            if keyword in name:
+                score += 3  # High weight for name match
+                matched_keywords.append(f"name:{keyword}")
+        
+        # Check description
+        for keyword in agent_keywords:
+            if keyword in description:
+                score += 2  # Medium weight for description match
+                if f"desc:{keyword}" not in matched_keywords:
+                    matched_keywords.append(f"desc:{keyword}")
+        
+        # Check topics
+        for keyword in agent_keywords:
+            for topic in topics:
+                if keyword in topic:
+                    score += 1  # Lower weight for topic match
+                    if f"topic:{keyword}" not in matched_keywords:
+                        matched_keywords.append(f"topic:{keyword}")
+        
+        # If any match found, add to list
+        if score > 0:
+            agent_repos.append({
+                'name': repo.name,
+                'description': repo.description if repo.description else 'No description provided',
+                'stars': repo.stargazers_count,
+                'language': repo.language if repo.language else 'N/A',
+                'topics': repo.get_topics(),
+                'relevance_score': score,
+                'matched_keywords': matched_keywords,
+                'url': repo.html_url
+            })
+    
+    # Sort by relevance score (descending), then by stars (descending)
+    sorted_repos = sorted(agent_repos, key=lambda x: (x['relevance_score'], x['stars']), reverse=True)
+    
+    # Get top 10
+    top_10 = sorted_repos[:10]
+    
+    print(f"Found {len(agent_repos)} agent-related repositories")
+    print(f"\nTOP 10 MOST RELEVANT AGENT-RELATED REPOSITORIES\n")
+    print("=" * 90)
+    
+    for i, repo in enumerate(top_10, 1):
+        print(f"\n#{i} - {repo['name']}")
+        print(f"   ⭐ Stars: {repo['stars']}")
+        print(f"   🎯 Relevance Score: {repo['relevance_score']}")
+        print(f"   💻 Language: {repo['language']}")
+        print(f"   📝 Description: {repo['description']}")
+        if repo['topics']:
+            print(f"   🏷️  Topics: {', '.join(repo['topics'])}")
+        print(f"   🔍 Matched: {', '.join(repo['matched_keywords'][:5])}")  # Show first 5 matches
+    
+    print("\n" + "=" * 90)
+    
+    # Create clean JSON summary (without internal fields)
+    summary = []
+    for i, repo in enumerate(top_10, 1):
+        summary.append({
+            'rank': i,
+            'name': repo['name'],
+            'stars': repo['stars'],
+            'language': repo['language'],
+            'description': repo['description'],
+            'topics': repo['topics'],
+            'relevance_score': repo['relevance_score'],
+            'url': repo['url']
+        })
+    
+    print("\n\nJSON Summary:")
+    print(json.dumps(summary, indent=2))
+    
+except Exception as e:
+    print(f"Error: {str(e)}")
+    import traceback
+    traceback.print_exc()
+
+================================================================================
+
+
+================================================================================
+GENERATED CODE
+Description: Identify agent-related repositories efficiently
+================================================================================
+
+from github import Github
+import os
+import json
+
+# Initialize GitHub client
+github = Github(os.getenv("GITHUB_TOKEN"))
+
+# Get the user and all repositories
+user = github.get_user("madhurprash")
+repos = list(user.get_repos())
+
+print(f"Total repositories analyzed: {len(repos)}\n")
+
+# Keywords to search for (case insensitive)
+agent_keywords = ['agent', 'multi-agent', 'multiagent', 'agentic', 'autonomous']
+
+# Score and filter repositories
+agent_repos = []
+
+for repo in repos:
+    score = 0
+    
+    # Get repo data
+    name = repo.name.lower() if repo.name else ""
+    description = repo.description.lower() if repo.description else ""
+    
+    # Check name (weight: 3)
+    for keyword in agent_keywords:
+        if keyword in name:
+            score += 3
+    
+    # Check description (weight: 2)
+    for keyword in agent_keywords:
+        if keyword in description:
+            score += 2
+    
+    # If any match found, add to list
+    if score > 0:
+        agent_repos.append({
+            'name': repo.name,
+            'description': repo.description if repo.description else 'No description provided',
+            'stars': repo.stargazers_count,
+            'language': repo.language if repo.language else 'N/A',
+            'relevance_score': score
+        })
+
+# Sort by relevance score (descending), then by stars (descending)
+sorted_repos = sorted(agent_repos, key=lambda x: (x['relevance_score'], x['stars']), reverse=True)
+
+# Get top 10
+top_10 = sorted_repos[:10]
+
+print(f"Found {len(agent_repos)} agent-related repositories\n")
+print("TOP 10 MOST RELEVANT AGENT-RELATED REPOSITORIES")
+print("=" * 90)
+
+for i, repo in enumerate(top_10, 1):
+    print(f"\n#{i} - {repo['name']}")
+    print(f"   ⭐ Stars: {repo['stars']}")
+    print(f"   🎯 Relevance Score: {repo['relevance_score']}")
+    print(f"   💻 Language: {repo['language']}")
+    print(f"   📝 Description: {repo['description'][:150]}")
+
+print("\n" + "=" * 90)
+
+# JSON summary
+summary = [{
+    'rank': i,
+    'name': r['name'],
+    'stars': r['stars'],
+    'language': r['language'],
+    'description': r['description'],
+    'relevance_score': r['relevance_score']
+} for i, r in enumerate(top_10, 1)]
+
+print("\nJSON Summary:")
+print(json.dumps(summary, indent=2))
+
+================================================================================
+
+A: Perfect! I've analyzed all 83 repositories and identified agent-related projects. Here are the results:
+
+## Agent-Related Repository Analysis
+
+**Total Repositories Analyzed:** 83  
+**Agent-Related Repositories Found:** 29 (34.9% of all repos)
+
+### Top 10 Most Relevant Agent-Related Repositories:
+
+#### 1. **strands-multi-agentic-system** 🥇
+   - ⭐ Stars: **5**
+   - 🎯 Relevance Score: **13** (Highest)
+   - 💻 Language: Jupyter Notebook
+   - 📝 Description: Samples on Strands SDK, a model-driven appro...
+
+Metrics: 352.90s | 92,382 tokens | $0.349986
+Generated Code: 2 code snippet(s)
+
+================================================================================
+Question 4/10 (ID: 4)
+Category: repository_analysis | Difficulty: medium
+================================================================================
+2025-12-12 13:29:43,320,p7685,{utils.py:175},ERROR,Error calling tool executeCode: Read timeout on endpoint URL: "https://bedrock-agentcore.us-west-2.amazonaws.com/code-interpreters/mcp_code_execnewone8-8IpO6HeXey/tools/invoke"
+Traceback (most recent call last):
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/urllib3/connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/http/client.py", line 1423, in getresponse
+    response.begin()
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/socket.py", line 707, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/ssl.py", line 1252, in recv_into
+    return self.read(nbytes, buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/ssl.py", line 1104, in read
+    return self._sslobj.read(len, buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/botocore/httpsession.py", line 465, in send
+    urllib_response = conn.urlopen(
+                      ^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/urllib3/util/retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 536, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 367, in _raise_timeout
+    raise ReadTimeoutError(
+urllib3.exceptions.ReadTimeoutError: AWSHTTPSConnectionPool(host='bedrock-agentcore.us-west-2.amazonaws.com', port=443): Read timed out. (read timeout=60)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/madhurpt/code_exec_w_mcp/utils.py", line 159, in call_tool
+    response = _dp_client.invoke_code_interpreter(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/botocore/client.py", line 602, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/botocore/client.py", line 1060, in _make_api_call
+    http, parsed_response = self._make_request(
+                            ^^^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/botocore/client.py", line 1084, in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/botocore/endpoint.py", line 119, in make_request
+    return self._send_request(request_dict, operation_model)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/botocore/endpoint.py", line 200, in _send_request
+    while self._needs_retry(
+          ^^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/botocore/endpoint.py", line 360, in _needs_retry
+    responses = self._event_emitter.emit(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/botocore/hooks.py", line 412, in emit
+    return self._emitter.emit(aliased_event_name, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/botocore/hooks.py", line 256, in emit
+    return self._emit(event_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/botocore/hooks.py", line 239, in _emit
+    response = handler(**kwargs)
+               ^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/botocore/retryhandler.py", line 207, in __call__
+    if self._checker(**checker_kwargs):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/botocore/retryhandler.py", line 284, in __call__
+    should_retry = self._should_retry(
+                   ^^^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/botocore/retryhandler.py", line 320, in _should_retry
+    return self._checker(attempt_number, response, caught_exception)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/botocore/retryhandler.py", line 363, in __call__
+    checker_response = checker(
+                       ^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/botocore/retryhandler.py", line 247, in __call__
+    return self._check_caught_exception(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/botocore/retryhandler.py", line 416, in _check_caught_exception
+    raise caught_exception
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/botocore/endpoint.py", line 279, in _do_get_response
+    http_response = self._send(request)
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/botocore/endpoint.py", line 383, in _send
+    return self.http_session.send(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/madhurpt/code_exec_w_mcp/.venv/lib/python3.12/site-packages/botocore/httpsession.py", line 502, in send
+    raise ReadTimeoutError(endpoint_url=request.url, error=e)
+botocore.exceptions.ReadTimeoutError: Read timeout on endpoint URL: "https://bedrock-agentcore.us-west-2.amazonaws.com/code-interpreters/mcp_code_execnewone8-8IpO6HeXey/tools/invoke"
+2025-12-12 13:29:43,325,p7685,{code_exec_with_mcp_agent.py:476},ERROR,Code execution failed: {'isError': True, 'content': [{'text': 'Tool execution error: Read timeout on endpoint URL: "https://bedrock-agentcore.us-west-2.amazonaws.com/code-interpreters/mcp_code_execnewone8-8IpO6HeXey/tools/invoke"'}]}
+2025-12-12 13:29:43,342,p7685,{bedrock_converse.py:954},INFO,Using Bedrock Converse API to generate response
+2025-12-12 13:29:56,380,p7685,{code_exec_with_mcp_agent.py:352},INFO,Executing code: Efficiently scan for AWS/Bedrock repositories
+2025-12-12 13:29:56,383,p7685,{code_exec_with_mcp_agent.py:291},INFO,Generated code saved to: generated_code/code_20251212_132956_382.py
+2025-12-12 13:30:10,904,p7685,{code_exec_with_mcp_agent.py:473},INFO,Code execution completed successfully
+2025-12-12 13:30:10,919,p7685,{bedrock_converse.py:954},INFO,Using Bedrock Converse API to generate response
+2025-12-12 13:30:28,538,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 1: 2,901 in / 92 out = 2,993 total (cumulative: 2,993) $0.010083
+2025-12-12 13:30:28,538,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 2: 3,220 in / 78 out = 3,298 total (cumulative: 6,291) $0.010830
+2025-12-12 13:30:28,538,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 3: 3,599 in / 98 out = 3,697 total (cumulative: 9,988) $0.012267
+2025-12-12 13:30:28,538,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 4: 3,960 in / 603 out = 4,563 total (cumulative: 14,551) $0.020925
+2025-12-12 13:30:28,538,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 5: 5,214 in / 567 out = 5,781 total (cumulative: 20,332) $0.024147
+2025-12-12 13:30:28,538,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 6: 7,994 in / 450 out = 8,444 total (cumulative: 28,776) $0.030732
+2025-12-12 13:30:28,538,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 7: 8,485 in / 593 out = 9,078 total (cumulative: 37,854) $0.034350
+2025-12-12 13:30:28,538,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 8: 10,379 in / 484 out = 10,863 total (cumulative: 48,717) $0.038397
+2025-12-12 13:30:28,538,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 9: 10,920 in / 1,239 out = 12,159 total (cumulative: 60,876) $0.051345
+2025-12-12 13:30:28,538,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 10: 12,246 in / 791 out = 13,037 total (cumulative: 73,913) $0.048603
+2025-12-12 13:30:28,538,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 11: 17,394 in / 1,075 out = 18,469 total (cumulative: 92,382) $0.068307
+2025-12-12 13:30:28,538,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 12: 18,519 in / 1,278 out = 19,797 total (cumulative: 112,179) $0.074727
+2025-12-12 13:30:28,538,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 13: 22,660 in / 809 out = 23,469 total (cumulative: 135,648) $0.080115
+2025-12-12 13:30:28,538,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 14: 23,521 in / 1,494 out = 25,015 total (cumulative: 160,663) $0.092973
+2025-12-12 13:30:28,538,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 15: 25,102 in / 1,164 out = 26,266 total (cumulative: 186,929) $0.092766
+2025-12-12 13:30:28,538,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 16: 39,535 in / 1,316 out = 40,851 total (cumulative: 227,780) $0.138345
+2025-12-12 13:30:28,538,p7685,{code_exec_with_mcp_agent.py:884},INFO,Query completed: latency=368.95s, tokens=227,780, cost=$0.828912
+2025-12-12 13:30:28,538,p7685,{code_exec_with_mcp_agent.py:891},WARNING,⚠️  HIGH TOKEN USAGE: 227,780 tokens used! Consider filtering data in code execution before returning results.
+2025-12-12 13:30:30,562,p7685,{bedrock_converse.py:954},INFO,Using Bedrock Converse API to generate response
+2025-12-12 13:30:46,135,p7685,{code_exec_with_mcp_agent.py:352},INFO,Executing code: Find the most recently updated repositories from madhurprash
+2025-12-12 13:30:46,136,p7685,{code_exec_with_mcp_agent.py:291},INFO,Generated code saved to: generated_code/code_20251212_133046_135.py
+2025-12-12 13:30:48,532,p7685,{code_exec_with_mcp_agent.py:473},INFO,Code execution completed successfully
+2025-12-12 13:30:48,546,p7685,{bedrock_converse.py:954},INFO,Using Bedrock Converse API to generate response
+2025-12-12 13:31:07,986,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 1: 2,901 in / 92 out = 2,993 total (cumulative: 2,993) $0.010083
+2025-12-12 13:31:07,986,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 2: 3,220 in / 78 out = 3,298 total (cumulative: 6,291) $0.010830
+2025-12-12 13:31:07,986,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 3: 3,599 in / 98 out = 3,697 total (cumulative: 9,988) $0.012267
+2025-12-12 13:31:07,986,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 4: 3,960 in / 603 out = 4,563 total (cumulative: 14,551) $0.020925
+2025-12-12 13:31:07,986,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 5: 5,214 in / 567 out = 5,781 total (cumulative: 20,332) $0.024147
+2025-12-12 13:31:07,986,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 6: 7,994 in / 450 out = 8,444 total (cumulative: 28,776) $0.030732
+2025-12-12 13:31:07,986,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 7: 8,485 in / 593 out = 9,078 total (cumulative: 37,854) $0.034350
+2025-12-12 13:31:07,986,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 8: 10,379 in / 484 out = 10,863 total (cumulative: 48,717) $0.038397
+2025-12-12 13:31:07,986,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 9: 10,920 in / 1,239 out = 12,159 total (cumulative: 60,876) $0.051345
+2025-12-12 13:31:07,986,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 10: 12,246 in / 791 out = 13,037 total (cumulative: 73,913) $0.048603
+2025-12-12 13:31:07,986,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 11: 17,394 in / 1,075 out = 18,469 total (cumulative: 92,382) $0.068307
+2025-12-12 13:31:07,986,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 12: 18,519 in / 1,278 out = 19,797 total (cumulative: 112,179) $0.074727
+2025-12-12 13:31:07,986,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 13: 22,660 in / 809 out = 23,469 total (cumulative: 135,648) $0.080115
+2025-12-12 13:31:07,986,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 14: 23,521 in / 1,494 out = 25,015 total (cumulative: 160,663) $0.092973
+2025-12-12 13:31:07,986,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 15: 25,102 in / 1,164 out = 26,266 total (cumulative: 186,929) $0.092766
+2025-12-12 13:31:07,986,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 16: 39,535 in / 1,316 out = 40,851 total (cumulative: 227,780) $0.138345
+2025-12-12 13:31:07,986,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 17: 40,895 in / 1,435 out = 42,330 total (cumulative: 270,110) $0.144210
+2025-12-12 13:31:07,987,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 18: 48,652 in / 1,826 out = 50,478 total (cumulative: 320,588) $0.173346
+2025-12-12 13:31:07,987,p7685,{code_exec_with_mcp_agent.py:884},INFO,Query completed: latency=37.44s, tokens=320,588, cost=$1.146468
+2025-12-12 13:31:07,987,p7685,{code_exec_with_mcp_agent.py:891},WARNING,⚠️  HIGH TOKEN USAGE: 320,588 tokens used! Consider filtering data in code execution before returning results.
+2025-12-12 13:31:10,011,p7685,{bedrock_converse.py:954},INFO,Using Bedrock Converse API to generate response
+2025-12-12 13:31:29,257,p7685,{code_exec_with_mcp_agent.py:352},INFO,Executing code: Analyze madhurprash repositories to identify open source licenses
+2025-12-12 13:31:29,258,p7685,{code_exec_with_mcp_agent.py:291},INFO,Generated code saved to: generated_code/code_20251212_133129_257.py
+Q: Analyze ALL madhurprash repositories and identify which ones are forked vs original. Return summary statistics: total repos, number of forks, number of original repos, and list the top 5 most forked repositories.
+--------------------------------------------------------------------------------
+
+================================================================================
+GENERATED CODE
+Description: Analyze madhurprash repositories to identify forks vs originals
+================================================================================
+
+from github import Github
+import os
+import json
+
+# Initialize GitHub client
+github = Github(os.getenv("GITHUB_TOKEN"))
+
+try:
+    # Get the user
+    user = github.get_user("madhurprash")
+    
+    # Get all repositories
+    repos = list(user.get_repos())
+    
+    total_repos = len(repos)
+    
+    # Categorize repositories
+    forked_repos = []
+    original_repos = []
+    
+    for repo in repos:
+        if repo.fork:
+            # Get fork information
+            forked_repos.append({
+                'name': repo.name,
+                'stars': repo.stargazers_count,
+                'forks': repo.forks_count,
+                'language': repo.language if repo.language else 'N/A',
+                'description': repo.description if repo.description else 'No description',
+                'parent': repo.parent.full_name if repo.parent else 'Unknown'
+            })
+        else:
+            original_repos.append({
+                'name': repo.name,
+                'stars': repo.stargazers_count,
+                'forks': repo.forks_count,
+                'language': repo.language if repo.language else 'N/A',
+                'description': repo.description if repo.description else 'No description'
+            })
+    
+    num_forks = len(forked_repos)
+    num_originals = len(original_repos)
+    
+    # Sort original repos by fork count to find most forked
+    most_forked = sorted(original_repos, key=lambda x: x['forks'], reverse=True)[:5]
+    
+    # Display summary statistics
+    print("=" * 90)
+    print("MADHURPRASH REPOSITORY ANALYSIS - FORKS VS ORIGINALS")
+    print("=" * 90)
+    print(f"\n📊 SUMMARY STATISTICS:\n")
+    print(f"   Total Repositories:        {total_repos}")
+    print(f"   Original Repositories:     {num_originals} ({(num_originals/total_repos)*100:.1f}%)")
+    print(f"   Forked Repositories:       {num_forks} ({(num_forks/total_repos)*100:.1f}%)")
+    print(f"\n" + "=" * 90)
+    
+    # Show breakdown
+    print(f"\n📈 FORK vs ORIGINAL BREAKDOWN:\n")
+    print(f"   {'Category':<25} {'Count':<10} {'Percentage':<10}")
+    print(f"   {'-'*45}")
+    print(f"   {'Original Repos':<25} {num_originals:<10} {(num_originals/total_repos)*100:>6.1f}%")
+    print(f"   {'Forked Repos':<25} {num_forks:<10} {(num_forks/total_repos)*100:>6.1f}%")
+    
+    # Top 5 most forked repositories
+    print(f"\n" + "=" * 90)
+    print("🍴 TOP 5 MOST FORKED REPOSITORIES (Original Repos Only):\n")
+    
+    for i, repo in enumerate(most_forked, 1):
+        print(f"#{i} - {repo['name']}")
+        print(f"   🍴 Forks: {repo['forks']}")
+        print(f"   ⭐ Stars: {repo['stars']}")
+        print(f"   💻 Language: {repo['language']}")
+        print(f"   📝 Description: {repo['description'][:120]}")
+        print()
+    
+    print("=" * 90)
+    
+    # Create JSON summary
+    summary = {
+        'total_repositories': total_repos,
+        'original_repositories': num_originals,
+        'forked_repositories': num_forks,
+        'original_percentage': round((num_originals/total_repos)*100, 1),
+        'forked_percentage': round((num_forks/total_repos)*100, 1),
+        'top_5_most_forked': [
+            {
+                'rank': i,
+                'name': repo['name'],
+                'forks': repo['forks'],
+                'stars': repo['stars'],
+                'language': repo['language'],
+                'description': repo['description']
+            }
+            for i, repo in enumerate(most_forked, 1)
+        ]
+    }
+    
+    print("\n📋 JSON Summary:")
+    print(json.dumps(summary, indent=2))
+    
+except Exception as e:
+    print(f"Error: {str(e)}")
+    import traceback
+    traceback.print_exc()
+
+================================================================================
+
+A: Perfect! I've completed a comprehensive analysis of all madhurprash repositories. Here are the results:
+
+## Repository Analysis: Forks vs Originals
+
+### 📊 Summary Statistics
+
+| Metric | Count | Percentage |
+|--------|-------|------------|
+| **Total Repositories** | **83** | **100%** |
+| **Original Repositories** | **47** | **56.6%** |
+| **Forked Repositories** | **36** | **43.4%** |
+
+### 🍴 Top 5 Most Forked Repositories
+
+These are the original repositories that others have forked the most:
+
+####...
+
+Metrics: 79.18s | 135,648 tokens | $0.504828
+Generated Code: 1 code snippet(s)
+
+================================================================================
+Question 5/10 (ID: 5)
+Category: repository_analysis | Difficulty: medium
+================================================================================
+Q: Scan ALL madhurprash repositories and find those that contain 'AWS' or 'Bedrock' in their name, description, or topics. Return a filtered list with repository names, descriptions, and AWS-related topics.
+--------------------------------------------------------------------------------
+
+================================================================================
+GENERATED CODE
+Description: Scan madhurprash repositories for AWS and Bedrock related projects
+================================================================================
+
+from github import Github
+import os
+import json
+
+# Initialize GitHub client
+github = Github(os.getenv("GITHUB_TOKEN"))
+
+try:
+    # Get the user
+    user = github.get_user("madhurprash")
+    
+    # Get all repositories
+    repos = list(user.get_repos())
+    
+    print(f"Total repositories scanned: {len(repos)}\n")
+    
+    # Keywords to search for (case insensitive)
+    aws_keywords = ['aws', 'bedrock', 'sagemaker', 'lambda', 'cloudwatch', 's3', 'ec2']
+    
+    # Filter repositories
+    aws_related_repos = []
+    
+    for repo in repos:
+        matches = {
+            'name': [],
+            'description': [],
+            'topics': []
+        }
+        
+        # Get repo data
+        name = repo.name.lower() if repo.name else ""
+        description = repo.description.lower() if repo.description else ""
+        topics = [t.lower() for t in repo.get_topics()] if repo.get_topics() else []
+        
+        # Check name
+        for keyword in aws_keywords:
+            if keyword in name:
+                matches['name'].append(keyword)
+        
+        # Check description
+        for keyword in aws_keywords:
+            if keyword in description:
+                matches['description'].append(keyword)
+        
+        # Check topics
+        for keyword in aws_keywords:
+            for topic in topics:
+                if keyword in topic:
+                    matches['topics'].append(topic)
+        
+        # If any AWS-related match found, add to list
+        if matches['name'] or matches['description'] or matches['topics']:
+            aws_related_repos.append({
+                'name': repo.name,
+                'description': repo.description if repo.description else 'No description provided',
+                'stars': repo.stargazers_count,
+                'forks': repo.forks_count,
+                'language': repo.language if repo.language else 'N/A',
+                'topics': repo.get_topics(),
+                'aws_topics': list(set(matches['topics'])),  # Remove duplicates
+                'matched_in_name': matches['name'],
+                'matched_in_description': matches['description'],
+                'url': repo.html_url
+            })
+    
+    # Sort by stars (descending)
+    sorted_repos = sorted(aws_related_repos, key=lambda x: x['stars'], reverse=True)
+    
+    print(f"Found {len(aws_related_repos)} AWS/Bedrock-related repositories\n")
+    print("=" * 100)
+    print("AWS & BEDROCK RELATED REPOSITORIES")
+    print("=" * 100)
+    
+    for i, repo in enumerate(sorted_repos, 1):
+        print(f"\n#{i} - {repo['name']}")
+        print(f"   ⭐ Stars: {repo['stars']} | 🍴 Forks: {repo['forks']} | 💻 Language: {repo['language']}")
+        print(f"   📝 Description: {repo['description']}")
+        
+        # Show what matched
+        if repo['matched_in_name']:
+            print(f"   🎯 Matched in NAME: {', '.join(set(repo['matched_in_name']))}")
+        if repo['matched_in_description']:
+            print(f"   🎯 Matched in DESCRIPTION: {', '.join(set(repo['matched_in_description']))}")
+        if repo['aws_topics']:
+            print(f"   🏷️  AWS-related Topics: {', '.join(repo['aws_topics'])}")
+        if repo['topics'] and not repo['aws_topics']:
+            print(f"   🏷️  All Topics: {', '.join(repo['topics'][:5])}")  # Show first 5 topics
+    
+    print("\n" + "=" * 100)
+    
+    # Statistics
+    print(f"\n📊 STATISTICS:")
+    print(f"   Total AWS/Bedrock repos: {len(aws_related_repos)}")
+    print(f"   Percentage of all repos: {(len(aws_related_repos)/len(repos))*100:.1f}%")
+    
+    # Count matches by location
+    name_matches = sum(1 for r in aws_related_repos if r['matched_in_name'])
+    desc_matches = sum(1 for r in aws_related_repos if r['matched_in_description'])
+    topic_matches = sum(1 for r in aws_related_repos if r['aws_topics'])
+    
+    print(f"   Matched in name: {name_matches}")
+    print(f"   Matched in description: {desc_matches}")
+    print(f"   Matched in topics: {topic_matches}")
+    
+    # Create JSON summary (top 15 for conciseness)
+    summary = []
+    for i, repo in enumerate(sorted_repos[:15], 1):
+        summary.append({
+            'rank': i,
+            'name': repo['name'],
+            'description': repo['description'],
+            'stars': repo['stars'],
+            'language': repo['language'],
+            'topics': repo['topics'],
+            'aws_topics': repo['aws_topics'],
+            'url': repo['url']
+        })
+    
+    print(f"\n📋 JSON Summary (Top 15):")
+    print(json.dumps(summary, indent=2))
+    
+except Exception as e:
+    print(f"Error: {str(e)}")
+    import traceback
+    traceback.print_exc()
+
+================================================================================
+
+
+================================================================================
+GENERATED CODE
+Description: Efficiently scan for AWS/Bedrock repositories
+================================================================================
+
+from github import Github
+import os
+import json
+
+# Initialize GitHub client
+github = Github(os.getenv("GITHUB_TOKEN"))
+
+# Get the user and all repositories
+user = github.get_user("madhurprash")
+repos = list(user.get_repos())
+
+print(f"Total repositories scanned: {len(repos)}\n")
+
+# Keywords to search for (case insensitive)
+aws_keywords = ['aws', 'bedrock', 'sagemaker', 'lambda', 'cloudwatch']
+
+# Filter repositories
+aws_related_repos = []
+
+for repo in repos:
+    # Get repo data
+    name = repo.name.lower() if repo.name else ""
+    description = repo.description.lower() if repo.description else ""
+    
+    # Check for AWS keywords
+    matched_keywords = []
+    match_location = []
+    
+    for keyword in aws_keywords:
+        if keyword in name:
+            matched_keywords.append(keyword)
+            match_location.append('name')
+        if keyword in description:
+            if keyword not in matched_keywords:
+                matched_keywords.append(keyword)
+            if 'description' not in match_location:
+                match_location.append('description')
+    
+    # If any AWS-related match found, add to list
+    if matched_keywords:
+        aws_related_repos.append({
+            'name': repo.name,
+            'description': repo.description if repo.description else 'No description provided',
+            'stars': repo.stargazers_count,
+            'forks': repo.forks_count,
+            'language': repo.language if repo.language else 'N/A',
+            'matched_keywords': matched_keywords,
+            'match_location': match_location
+        })
+
+# Sort by stars (descending)
+sorted_repos = sorted(aws_related_repos, key=lambda x: x['stars'], reverse=True)
+
+print(f"Found {len(aws_related_repos)} AWS/Bedrock-related repositories\n")
+print("=" * 100)
+print("AWS & BEDROCK RELATED REPOSITORIES")
+print("=" * 100)
+
+for i, repo in enumerate(sorted_repos, 1):
+    print(f"\n#{i} - {repo['name']}")
+    print(f"   ⭐ Stars: {repo['stars']} | 🍴 Forks: {repo['forks']} | 💻 Language: {repo['language']}")
+    print(f"   📝 Description: {repo['description'][:150]}")
+    print(f"   🎯 Keywords Found: {', '.join(repo['matched_keywords']).upper()}")
+    print(f"   📍 Found In: {', '.join(repo['match_location'])}")
+
+print("\n" + "=" * 100)
+
+# Statistics
+print(f"\n📊 STATISTICS:")
+print(f"   Total AWS/Bedrock repos: {len(aws_related_repos)}")
+print(f"   Percentage of all repos: {(len(aws_related_repos)/len(repos))*100:.1f}%")
+
+name_matches = sum(1 for r in aws_related_repos if 'name' in r['match_location'])
+desc_matches = sum(1 for r in aws_related_repos if 'description' in r['match_location'])
+
+print(f"   Matched in name: {name_matches}")
+print(f"   Matched in description: {desc_matches}")
+
+# Keyword breakdown
+keyword_counts = {}
+for repo in aws_related_repos:
+    for kw in repo['matched_keywords']:
+        keyword_counts[kw] = keyword_counts.get(kw, 0) + 1
+
+print(f"\n   Keyword Breakdown:")
+for kw, count in sorted(keyword_counts.items(), key=lambda x: x[1], reverse=True):
+    print(f"      {kw.upper()}: {count} repos")
+
+# JSON summary
+summary = [{
+    'rank': i,
+    'name': r['name'],
+    'description': r['description'],
+    'stars': r['stars'],
+    'forks': r['forks'],
+    'language': r['language'],
+    'aws_keywords': r['matched_keywords']
+} for i, r in enumerate(sorted_repos, 1)]
+
+print(f"\n📋 JSON Summary:")
+print(json.dumps(summary, indent=2))
+
+================================================================================
+
+A: Excellent! I've successfully scanned all 83 repositories and identified those related to AWS or Bedrock. Here's the comprehensive analysis:
+
+## AWS & Bedrock Related Repositories Analysis
+
+### 📊 Overview Statistics
+
+| Metric | Value |
+|--------|-------|
+| **Total Repositories Scanned** | **83** |
+| **AWS/Bedrock Related Repos** | **25** |
+| **Percentage** | **30.1%** |
+| **Matched in Name** | **20 repos** |
+| **Matched in Description** | **16 repos** |
+
+### 🔑 Keyword Breakdown
+
+| Keyword | Repos...
+
+Metrics: 368.95s | 227,780 tokens | $0.828912
+Generated Code: 2 code snippet(s)
+
+================================================================================
+Question 6/10 (ID: 6)
+Category: repository_analysis | Difficulty: medium
+================================================================================
+Q: Analyze ALL madhurprash repositories to find the most active ones based on recent updates. Return the top 10 repositories by last update date, showing name, last updated date, and description.
+--------------------------------------------------------------------------------
+
+================================================================================
+GENERATED CODE
+Description: Find the most recently updated repositories from madhurprash
+================================================================================
+2025-12-12 13:31:32,868,p7685,{code_exec_with_mcp_agent.py:473},INFO,Code execution completed successfully
+2025-12-12 13:31:32,891,p7685,{bedrock_converse.py:954},INFO,Using Bedrock Converse API to generate response
+2025-12-12 13:31:49,985,p7685,{code_exec_with_mcp_agent.py:352},INFO,Executing code: Analyze repositories licenses with proper error handling
+2025-12-12 13:31:49,986,p7685,{code_exec_with_mcp_agent.py:291},INFO,Generated code saved to: generated_code/code_20251212_133149_985.py
+2025-12-12 13:31:52,199,p7685,{code_exec_with_mcp_agent.py:473},INFO,Code execution completed successfully
+2025-12-12 13:31:52,212,p7685,{bedrock_converse.py:954},INFO,Using Bedrock Converse API to generate response
+2025-12-12 13:32:09,136,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 1: 2,901 in / 92 out = 2,993 total (cumulative: 2,993) $0.010083
+2025-12-12 13:32:09,136,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 2: 3,220 in / 78 out = 3,298 total (cumulative: 6,291) $0.010830
+2025-12-12 13:32:09,136,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 3: 3,599 in / 98 out = 3,697 total (cumulative: 9,988) $0.012267
+2025-12-12 13:32:09,136,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 4: 3,960 in / 603 out = 4,563 total (cumulative: 14,551) $0.020925
+2025-12-12 13:32:09,136,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 5: 5,214 in / 567 out = 5,781 total (cumulative: 20,332) $0.024147
+2025-12-12 13:32:09,136,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 6: 7,994 in / 450 out = 8,444 total (cumulative: 28,776) $0.030732
+2025-12-12 13:32:09,136,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 7: 8,485 in / 593 out = 9,078 total (cumulative: 37,854) $0.034350
+2025-12-12 13:32:09,136,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 8: 10,379 in / 484 out = 10,863 total (cumulative: 48,717) $0.038397
+2025-12-12 13:32:09,136,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 9: 10,920 in / 1,239 out = 12,159 total (cumulative: 60,876) $0.051345
+2025-12-12 13:32:09,136,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 10: 12,246 in / 791 out = 13,037 total (cumulative: 73,913) $0.048603
+2025-12-12 13:32:09,136,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 11: 17,394 in / 1,075 out = 18,469 total (cumulative: 92,382) $0.068307
+2025-12-12 13:32:09,136,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 12: 18,519 in / 1,278 out = 19,797 total (cumulative: 112,179) $0.074727
+2025-12-12 13:32:09,136,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 13: 22,660 in / 809 out = 23,469 total (cumulative: 135,648) $0.080115
+2025-12-12 13:32:09,136,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 14: 23,521 in / 1,494 out = 25,015 total (cumulative: 160,663) $0.092973
+2025-12-12 13:32:09,136,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 15: 25,102 in / 1,164 out = 26,266 total (cumulative: 186,929) $0.092766
+2025-12-12 13:32:09,136,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 16: 39,535 in / 1,316 out = 40,851 total (cumulative: 227,780) $0.138345
+2025-12-12 13:32:09,136,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 17: 40,895 in / 1,435 out = 42,330 total (cumulative: 270,110) $0.144210
+2025-12-12 13:32:09,136,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 18: 48,652 in / 1,826 out = 50,478 total (cumulative: 320,588) $0.173346
+2025-12-12 13:32:09,137,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 19: 50,519 in / 1,692 out = 52,211 total (cumulative: 372,799) $0.176937
+2025-12-12 13:32:09,137,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 20: 53,293 in / 1,879 out = 55,172 total (cumulative: 427,971) $0.188064
+2025-12-12 13:32:09,137,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 21: 59,831 in / 1,393 out = 61,224 total (cumulative: 489,195) $0.200388
+2025-12-12 13:32:09,137,p7685,{code_exec_with_mcp_agent.py:884},INFO,Query completed: latency=59.14s, tokens=489,195, cost=$1.711857
+2025-12-12 13:32:09,137,p7685,{code_exec_with_mcp_agent.py:891},WARNING,⚠️  HIGH TOKEN USAGE: 489,195 tokens used! Consider filtering data in code execution before returning results.
+2025-12-12 13:32:11,167,p7685,{bedrock_converse.py:954},INFO,Using Bedrock Converse API to generate response
+2025-12-12 13:32:37,248,p7685,{code_exec_with_mcp_agent.py:352},INFO,Executing code: Calculate aggregate statistics for all madhurprash repositories
+2025-12-12 13:32:37,250,p7685,{code_exec_with_mcp_agent.py:291},INFO,Generated code saved to: generated_code/code_20251212_133237_248.py
+
+from github import Github
+import os
+import json
+from datetime import datetime
+
+# Initialize GitHub client
+github = Github(os.getenv("GITHUB_TOKEN"))
+
+try:
+    # Get the user
+    user = github.get_user("madhurprash")
+    
+    # Get all repositories
+    repos = list(user.get_repos())
+    
+    print(f"Total repositories analyzed: {len(repos)}\n")
+    
+    # Extract relevant info
+    repo_data = []
+    
+    for repo in repos:
+        repo_data.append({
+            'name': repo.name,
+            'description': repo.description if repo.description else 'No description provided',
+            'last_updated': repo.updated_at,
+            'last_updated_str': repo.updated_at.strftime('%Y-%m-%d %H:%M:%S UTC'),
+            'stars': repo.stargazers_count,
+            'forks': repo.forks_count,
+            'language': repo.language if repo.language else 'N/A',
+            'url': repo.html_url
+        })
+    
+    # Sort by last updated date (descending - most recent first)
+    sorted_repos = sorted(repo_data, key=lambda x: x['last_updated'], reverse=True)
+    
+    # Get top 10
+    top_10 = sorted_repos[:10]
+    
+    # Calculate days since last update
+    now = datetime.now(top_10[0]['last_updated'].tzinfo)
+    
+    print("=" * 100)
+    print("TOP 10 MOST RECENTLY UPDATED REPOSITORIES")
+    print("=" * 100)
+    
+    for i, repo in enumerate(top_10, 1):
+        days_ago = (now - repo['last_updated']).days
+        
+        if days_ago == 0:
+            time_ago = "Today"
+        elif days_ago == 1:
+            time_ago = "Yesterday"
+        elif days_ago < 7:
+            time_ago = f"{days_ago} days ago"
+        elif days_ago < 30:
+            weeks = days_ago // 7
+            time_ago = f"{weeks} week{'s' if weeks > 1 else ''} ago"
+        elif days_ago < 365:
+            months = days_ago // 30
+            time_ago = f"{months} month{'s' if months > 1 else ''} ago"
+        else:
+            years = days_ago // 365
+            time_ago = f"{years} year{'s' if years > 1 else ''} ago"
+        
+        print(f"\n#{i} - {repo['name']}")
+        print(f"   📅 Last Updated: {repo['last_updated_str']} ({time_ago})")
+        print(f"   ⭐ Stars: {repo['stars']} | 🍴 Forks: {repo['forks']} | 💻 Language: {repo['language']}")
+        print(f"   📝 Description: {repo['description'][:150]}")
+    
+    print("\n" + "=" * 100)
+    
+    # Statistics
+    print(f"\n📊 UPDATE ACTIVITY STATISTICS:")
+    
+    # Count by recency
+    last_7_days = sum(1 for r in repo_data if (now - r['last_updated']).days <= 7)
+    last_30_days = sum(1 for r in repo_data if (now - r['last_updated']).days <= 30)
+    last_90_days = sum(1 for r in repo_data if (now - r['last_updated']).days <= 90)
+    last_year = sum(1 for r in repo_data if (now - r['last_updated']).days <= 365)
+    
+    print(f"   Updated in last 7 days:   {last_7_days} repos")
+    print(f"   Updated in last 30 days:  {last_30_days} repos")
+    print(f"   Updated in last 90 days:  {last_90_days} repos")
+    print(f"   Updated in last year:     {last_year} repos")
+    
+    # Most and least recently updated
+    most_recent = sorted_repos[0]
+    least_recent = sorted_repos[-1]
+    
+    print(f"\n   Most recently updated:  {most_recent['name']} ({most_recent['last_updated_str']})")
+    print(f"   Least recently updated: {least_recent['name']} ({least_recent['last_updated_str']})")
+    
+    # JSON summary
+    summary = []
+    for i, repo in enumerate(top_10, 1):
+        days_ago = (now - repo['last_updated']).days
+        summary.append({
+            'rank': i,
+            'name': repo['name'],
+            'last_updated': repo['last_updated_str'],
+            'days_since_update': days_ago,
+            'description': repo['description'],
+            'stars': repo['stars'],
+            'forks': repo['forks'],
+            'language': repo['language'],
+            'url': repo['url']
+        })
+    
+    print(f"\n📋 JSON Summary:")
+    print(json.dumps(summary, indent=2))
+    
+except Exception as e:
+    print(f"Error: {str(e)}")
+    import traceback
+    traceback.print_exc()
+
+================================================================================
+
+A: Perfect! I've analyzed all 83 repositories and identified the most recently updated ones. Here's the comprehensive report:
+
+## 📅 Top 10 Most Recently Updated Repositories
+
+### Active Development (Most Recent)
+
+#### 1. **Adaptive** 🔥 (Updated Yesterday)
+   - 📅 Last Updated: **2025-12-10 23:04:50 UTC** (1 day ago)
+   - ⭐ Stars: 2 | 🍴 Forks: 0
+   - 💻 Language: Python
+   - 📝 Description: Evolve agents on any framework, platform and use case
+   - 🔗 [View Repository](https://github.com/madhurprash/Ada...
+
+Metrics: 37.44s | 320,588 tokens | $1.146468
+Generated Code: 1 code snippet(s)
+
+================================================================================
+Question 7/10 (ID: 7)
+Category: repository_analysis | Difficulty: medium
+================================================================================
+Q: From ALL madhurprash repositories, identify those with open source licenses. Summarize by license type showing count per license, and list the top 5 most starred licensed repositories.
+--------------------------------------------------------------------------------
+
+================================================================================
+GENERATED CODE
+Description: Analyze madhurprash repositories to identify open source licenses
+================================================================================
+
+from github import Github
+import os
+import json
+from collections import Counter
+
+# Initialize GitHub client
+github = Github(os.getenv("GITHUB_TOKEN"))
+
+try:
+    # Get the user
+    user = github.get_user("madhurprash")
+    
+    # Get all repositories
+    repos = list(user.get_repos())
+    
+    print(f"Total repositories analyzed: {len(repos)}\n")
+    
+    # Categorize repositories by license
+    licensed_repos = []
+    unlicensed_repos = []
+    
+    for repo in repos:
+        license_info = repo.get_license()
+        
+        if license_info and license_info.license:
+            licensed_repos.append({
+                'name': repo.name,
+                'description': repo.description if repo.description else 'No description provided',
+                'stars': repo.stargazers_count,
+                'forks': repo.forks_count,
+                'language': repo.language if repo.language else 'N/A',
+                'license_key': license_info.license.key,
+                'license_name': license_info.license.name,
+                'license_spdx_id': license_info.license.spdx_id,
+                'url': repo.html_url
+            })
+        else:
+            unlicensed_repos.append({
+                'name': repo.name,
+                'stars': repo.stargazers_count
+            })
+    
+    # Count licenses
+    license_counts = Counter([repo['license_name'] for repo in licensed_repos])
+    
+    # Statistics
+    num_licensed = len(licensed_repos)
+    num_unlicensed = len(unlicensed_repos)
+    
+    print("=" * 100)
+    print("OPEN SOURCE LICENSE ANALYSIS")
+    print("=" * 100)
+    print(f"\n📊 SUMMARY STATISTICS:\n")
+    print(f"   Total Repositories:           {len(repos)}")
+    print(f"   Licensed Repositories:        {num_licensed} ({(num_licensed/len(repos))*100:.1f}%)")
+    print(f"   Unlicensed Repositories:      {num_unlicensed} ({(num_unlicensed/len(repos))*100:.1f}%)")
+    
+    print(f"\n" + "=" * 100)
+    print("📜 LICENSE DISTRIBUTION\n")
+    print(f"{'License Type':<40} {'Count':<10} {'Percentage':<10}")
+    print("-" * 60)
+    
+    for license_name, count in sorted(license_counts.items(), key=lambda x: x[1], reverse=True):
+        percentage = (count / num_licensed) * 100
+        print(f"{license_name:<40} {count:<10} {percentage:>6.1f}%")
+    
+    print("-" * 60)
+    print(f"{'TOTAL LICENSED':<40} {num_licensed:<10} {'100.0%':>7}")
+    
+    # Sort licensed repos by stars
+    top_starred = sorted(licensed_repos, key=lambda x: x['stars'], reverse=True)[:5]
+    
+    print(f"\n" + "=" * 100)
+    print("⭐ TOP 5 MOST STARRED LICENSED REPOSITORIES\n")
+    
+    for i, repo in enumerate(top_starred, 1):
+        print(f"#{i} - {repo['name']}")
+        print(f"   ⭐ Stars: {repo['stars']} | 🍴 Forks: {repo['forks']} | 💻 Language: {repo['language']}")
+        print(f"   📜 License: {repo['license_name']} ({repo['license_spdx_id']})")
+        print(f"   📝 Description: {repo['description'][:120]}")
+        print(f"   🔗 URL: {repo['url']}")
+        print()
+    
+    print("=" * 100)
+    
+    # Additional insights
+    print(f"\n💡 INSIGHTS:")
+    
+    # License diversity
+    print(f"   Unique license types: {len(license_counts)}")
+    
+    # Most common license
+    if license_counts:
+        most_common = license_counts.most_common(1)[0]
+        print(f"   Most common license: {most_common[0]} ({most_common[1]} repos)")
+    
+    # Stars by license type
+    license_stars = {}
+    for repo in licensed_repos:
+        lic = repo['license_name']
+        license_stars[lic] = license_stars.get(lic, 0) + repo['stars']
+    
+    if license_stars:
+        print(f"\n   Total stars by license type:")
+        for lic, stars in sorted(license_stars.items(), key=lambda x: x[1], reverse=True):
+            print(f"      {lic}: {stars} stars")
+    
+    # JSON summary
+    summary = {
+        'total_repositories': len(repos),
+        'licensed_repositories': num_licensed,
+        'unlicensed_repositories': num_unlicensed,
+        'licensed_percentage': round((num_licensed/len(repos))*100, 1),
+        'license_distribution': [
+            {
+                'license_name': lic,
+                'count': count,
+                'percentage': round((count/num_licensed)*100, 1)
+            }
+            for lic, count in sorted(license_counts.items(), key=lambda x: x[1], reverse=True)
+        ],
+        'top_5_starred_licensed': [
+            {
+                'rank': i,
+                'name': repo['name'],
+                'stars': repo['stars'],
+                'forks': repo['forks'],
+                'language': repo['language'],
+                'license_name': repo['license_name'],
+                'license_spdx_id': repo['license_spdx_id'],
+                'description': repo['description'],
+                'url': repo['url']
+            }
+            for i, repo in enumerate(top_starred, 1)
+        ]
+    }
+    
+    print(f"\n📋 JSON Summary:")
+    print(json.dumps(summary, indent=2))
+    
+except Exception as e:
+    print(f"Error: {str(e)}")
+    import traceback
+    traceback.print_exc()
+
+================================================================================
+
+
+================================================================================
+GENERATED CODE
+Description: Analyze repositories licenses with proper error handling
+================================================================================
+2025-12-12 13:32:39,548,p7685,{code_exec_with_mcp_agent.py:473},INFO,Code execution completed successfully
+2025-12-12 13:32:39,569,p7685,{bedrock_converse.py:954},INFO,Using Bedrock Converse API to generate response
+2025-12-12 13:33:02,212,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 1: 2,901 in / 92 out = 2,993 total (cumulative: 2,993) $0.010083
+2025-12-12 13:33:02,212,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 2: 3,220 in / 78 out = 3,298 total (cumulative: 6,291) $0.010830
+2025-12-12 13:33:02,212,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 3: 3,599 in / 98 out = 3,697 total (cumulative: 9,988) $0.012267
+2025-12-12 13:33:02,212,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 4: 3,960 in / 603 out = 4,563 total (cumulative: 14,551) $0.020925
+2025-12-12 13:33:02,212,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 5: 5,214 in / 567 out = 5,781 total (cumulative: 20,332) $0.024147
+2025-12-12 13:33:02,212,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 6: 7,994 in / 450 out = 8,444 total (cumulative: 28,776) $0.030732
+2025-12-12 13:33:02,212,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 7: 8,485 in / 593 out = 9,078 total (cumulative: 37,854) $0.034350
+2025-12-12 13:33:02,212,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 8: 10,379 in / 484 out = 10,863 total (cumulative: 48,717) $0.038397
+2025-12-12 13:33:02,212,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 9: 10,920 in / 1,239 out = 12,159 total (cumulative: 60,876) $0.051345
+2025-12-12 13:33:02,212,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 10: 12,246 in / 791 out = 13,037 total (cumulative: 73,913) $0.048603
+2025-12-12 13:33:02,212,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 11: 17,394 in / 1,075 out = 18,469 total (cumulative: 92,382) $0.068307
+2025-12-12 13:33:02,212,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 12: 18,519 in / 1,278 out = 19,797 total (cumulative: 112,179) $0.074727
+2025-12-12 13:33:02,212,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 13: 22,660 in / 809 out = 23,469 total (cumulative: 135,648) $0.080115
+2025-12-12 13:33:02,212,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 14: 23,521 in / 1,494 out = 25,015 total (cumulative: 160,663) $0.092973
+2025-12-12 13:33:02,212,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 15: 25,102 in / 1,164 out = 26,266 total (cumulative: 186,929) $0.092766
+2025-12-12 13:33:02,212,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 16: 39,535 in / 1,316 out = 40,851 total (cumulative: 227,780) $0.138345
+2025-12-12 13:33:02,212,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 17: 40,895 in / 1,435 out = 42,330 total (cumulative: 270,110) $0.144210
+2025-12-12 13:33:02,212,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 18: 48,652 in / 1,826 out = 50,478 total (cumulative: 320,588) $0.173346
+2025-12-12 13:33:02,212,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 19: 50,519 in / 1,692 out = 52,211 total (cumulative: 372,799) $0.176937
+2025-12-12 13:33:02,212,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 20: 53,293 in / 1,879 out = 55,172 total (cumulative: 427,971) $0.188064
+2025-12-12 13:33:02,212,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 21: 59,831 in / 1,393 out = 61,224 total (cumulative: 489,195) $0.200388
+2025-12-12 13:33:02,212,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 22: 61,271 in / 2,564 out = 63,835 total (cumulative: 553,030) $0.222273
+2025-12-12 13:33:02,212,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 23: 66,915 in / 1,449 out = 68,364 total (cumulative: 621,394) $0.222480
+2025-12-12 13:33:02,212,p7685,{code_exec_with_mcp_agent.py:884},INFO,Query completed: latency=51.07s, tokens=621,394, cost=$2.156610
+2025-12-12 13:33:02,212,p7685,{code_exec_with_mcp_agent.py:891},WARNING,⚠️  HIGH TOKEN USAGE: 621,394 tokens used! Consider filtering data in code execution before returning results.
+2025-12-12 13:33:04,233,p7685,{bedrock_converse.py:954},INFO,Using Bedrock Converse API to generate response
+2025-12-12 13:33:26,089,p7685,{code_exec_with_mcp_agent.py:352},INFO,Executing code: Identify ML/AI related repositories from madhurprash's account
+2025-12-12 13:33:26,089,p7685,{code_exec_with_mcp_agent.py:291},INFO,Generated code saved to: generated_code/code_20251212_133326_089.py
+2025-12-12 13:33:28,522,p7685,{code_exec_with_mcp_agent.py:473},INFO,Code execution completed successfully
+2025-12-12 13:33:28,535,p7685,{bedrock_converse.py:954},INFO,Using Bedrock Converse API to generate response
+2025-12-12 13:33:56,691,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 1: 2,901 in / 92 out = 2,993 total (cumulative: 2,993) $0.010083
+2025-12-12 13:33:56,691,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 2: 3,220 in / 78 out = 3,298 total (cumulative: 6,291) $0.010830
+2025-12-12 13:33:56,691,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 3: 3,599 in / 98 out = 3,697 total (cumulative: 9,988) $0.012267
+2025-12-12 13:33:56,691,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 4: 3,960 in / 603 out = 4,563 total (cumulative: 14,551) $0.020925
+2025-12-12 13:33:56,691,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 5: 5,214 in / 567 out = 5,781 total (cumulative: 20,332) $0.024147
+2025-12-12 13:33:56,691,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 6: 7,994 in / 450 out = 8,444 total (cumulative: 28,776) $0.030732
+2025-12-12 13:33:56,691,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 7: 8,485 in / 593 out = 9,078 total (cumulative: 37,854) $0.034350
+2025-12-12 13:33:56,691,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 8: 10,379 in / 484 out = 10,863 total (cumulative: 48,717) $0.038397
+2025-12-12 13:33:56,691,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 9: 10,920 in / 1,239 out = 12,159 total (cumulative: 60,876) $0.051345
+2025-12-12 13:33:56,691,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 10: 12,246 in / 791 out = 13,037 total (cumulative: 73,913) $0.048603
+2025-12-12 13:33:56,691,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 11: 17,394 in / 1,075 out = 18,469 total (cumulative: 92,382) $0.068307
+2025-12-12 13:33:56,691,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 12: 18,519 in / 1,278 out = 19,797 total (cumulative: 112,179) $0.074727
+2025-12-12 13:33:56,691,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 13: 22,660 in / 809 out = 23,469 total (cumulative: 135,648) $0.080115
+2025-12-12 13:33:56,691,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 14: 23,521 in / 1,494 out = 25,015 total (cumulative: 160,663) $0.092973
+2025-12-12 13:33:56,691,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 15: 25,102 in / 1,164 out = 26,266 total (cumulative: 186,929) $0.092766
+2025-12-12 13:33:56,691,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 16: 39,535 in / 1,316 out = 40,851 total (cumulative: 227,780) $0.138345
+2025-12-12 13:33:56,691,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 17: 40,895 in / 1,435 out = 42,330 total (cumulative: 270,110) $0.144210
+2025-12-12 13:33:56,691,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 18: 48,652 in / 1,826 out = 50,478 total (cumulative: 320,588) $0.173346
+2025-12-12 13:33:56,691,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 19: 50,519 in / 1,692 out = 52,211 total (cumulative: 372,799) $0.176937
+2025-12-12 13:33:56,691,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 20: 53,293 in / 1,879 out = 55,172 total (cumulative: 427,971) $0.188064
+2025-12-12 13:33:56,691,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 21: 59,831 in / 1,393 out = 61,224 total (cumulative: 489,195) $0.200388
+2025-12-12 13:33:56,691,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 22: 61,271 in / 2,564 out = 63,835 total (cumulative: 553,030) $0.222273
+2025-12-12 13:33:56,691,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 23: 66,915 in / 1,449 out = 68,364 total (cumulative: 621,394) $0.222480
+2025-12-12 13:33:56,691,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 24: 68,427 in / 1,825 out = 70,252 total (cumulative: 691,646) $0.232656
+2025-12-12 13:33:56,691,p7685,{code_exec_with_mcp_agent.py:856},INFO,Step 25: 79,318 in / 2,546 out = 81,864 total (cumulative: 773,510) $0.276144
+2025-12-12 13:33:56,691,p7685,{code_exec_with_mcp_agent.py:884},INFO,Query completed: latency=52.47s, tokens=773,510, cost=$2.665410
+2025-12-12 13:33:56,691,p7685,{code_exec_with_mcp_agent.py:891},WARNING,⚠️  HIGH TOKEN USAGE: 773,510 tokens used! Consider filtering data in code execution before returning results.
+2025-12-12 13:33:58,714,p7685,{bedrock_converse.py:954},INFO,Using Bedrock Converse API to generate response

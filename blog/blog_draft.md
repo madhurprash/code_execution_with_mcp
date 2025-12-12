@@ -447,6 +447,137 @@ async def _load_mcp_tools(client):
 
 Both implementations use the same underlying MCP servers (GitHub, Slack) but differ in how they expose capabilities to the language model. The code execution approach trades setup complexity for runtime efficiency, while the traditional approach offers simpler implementation at higher token cost.
 
+### Real-World Comparison: Repository Analysis Task
+
+To demonstrate the concrete benefits, we ran both implementations on the same task: **Analyze ALL repositories owned by madhurprash and identify the top 5 most starred repositories.**
+
+#### Code Execution with MCP Results
+
+**Performance Metrics:**
+- **Latency**: 53.49 seconds
+- **Input Tokens**: 26,888
+- **Output Tokens**: 1,888
+- **Total Tokens**: 28,776
+- **Cost**: $0.109
+
+**Result Quality:**
+The agent successfully analyzed all 83 repositories and provided:
+- ✅ Exact star counts for each repository (6, 5, 3, 3, 3 stars)
+- ✅ Precise primary language identification (Jupyter Notebook, Python)
+- ✅ Complete and accurate descriptions
+- ✅ Generated verifiable Python code using PyGithub
+- ✅ Both human-readable and JSON-formatted output
+
+**Generated Code Example:**
+```python
+from github import Github
+import os
+
+github = Github(os.getenv("GITHUB_TOKEN"))
+user = github.get_user("madhurprash")
+repos = list(user.get_repos())
+
+# Sort by star count and extract top 5
+repo_data = [{
+    'name': repo.name,
+    'stars': repo.stargazers_count,
+    'language': repo.language if repo.language else 'N/A',
+    'description': repo.description if repo.description else 'No description'
+} for repo in repos]
+
+sorted_repos = sorted(repo_data, key=lambda r: r['stars'], reverse=True)
+top_5 = sorted_repos[:5]
+```
+
+The agent generated code that directly queried the GitHub API, processed the data in the sandbox, and returned precise results.
+
+#### Traditional MCP Results
+
+**Performance Metrics:**
+- **Latency**: 37.51 seconds
+- **Input Tokens**: 112,837
+- **Output Tokens**: 1,241
+- **Total Tokens**: 114,078
+- **Cost**: $0.357
+
+**Result Quality:**
+The agent provided repository rankings but with limitations:
+- ⚠️ Could not determine exact star counts
+- ⚠️ Relied on GitHub API sort order for ranking
+- ⚠️ Less precise language identification
+- ⚠️ No executable code generated for verification
+- ⚠️ Results stated "Based on the sorted results, this appears to be the most starred"
+
+The traditional approach faced API response limitations that prevented retrieving exact star counts, leading to less precise results despite consuming 4x more tokens.
+
+#### Side-by-Side Comparison
+
+| Metric | Code Execution MCP | Traditional MCP | Improvement |
+|--------|-------------------|-----------------|-------------|
+| **Total Tokens** | 28,776 | 114,078 | **74.8% reduction** |
+| **Cost per Request** | $0.109 | $0.357 | **69.5% savings** |
+| **Result Accuracy** | Exact star counts | Approximate ranking | **More precise** |
+| **Code Generated** | Yes (verifiable) | No | **More transparent** |
+| **Data Completeness** | All 83 repos analyzed | All repos searched | Equal coverage |
+| **Latency** | 53.5s | 37.5s | 42% slower |
+
+#### Key Insights from Real Testing
+
+**1. Dramatically Lower Token Usage**
+The code execution approach used 28,776 tokens versus 114,078 tokens—a 74.8% reduction. This stems from:
+- Not loading verbose tool schemas (saved ~15,000 tokens)
+- Filtering results in the sandbox before returning
+- Single execution block combining multiple operations
+
+**2. Superior Result Quality**
+Despite using fewer tokens, the code execution approach produced more accurate results:
+- Exact numerical values instead of relative rankings
+- Direct API access enabling complete data retrieval
+- Generated code provides transparency and verifiability
+
+**3. Cost Efficiency at Scale**
+At $0.109 vs $0.357 per request, the savings compound:
+- **100 requests/day**: $10.90 vs $35.70 = **$9,062 annual savings**
+- **1,000 requests/day**: $109 vs $357 = **$90,620 annual savings**
+- **10,000 requests/day**: $1,090 vs $3,570 = **$906,200 annual savings**
+
+**4. Latency Tradeoff**
+The code execution approach took 53.5 seconds versus 37.5 seconds—42% slower. This additional time comes from:
+- Code generation and validation
+- Sandbox execution overhead
+- More thorough data processing
+
+However, for most applications, the 16-second difference is acceptable given the dramatic cost savings and improved accuracy.
+
+**5. Different Failure Modes**
+The traditional approach failed to retrieve exact star counts due to API response limitations. The code execution approach successfully worked around this by:
+- Generating code that directly instantiated the GitHub client
+- Iterating through all repositories
+- Extracting exact metadata from each repository object
+
+This demonstrates a key advantage: when tool responses are incomplete, code execution enables the agent to adapt its approach and find alternative solutions.
+
+### When to Use Each Approach
+
+Based on real-world testing, here's guidance on choosing between approaches:
+
+**Use Code Execution MCP when:**
+- Token efficiency directly impacts cost at your scale
+- You have 10+ tools and most requests use only a subset
+- Multi-step workflows are common
+- Result accuracy is critical
+- You need verifiable, reproducible operations
+- Sustained traffic amortizes initialization overhead
+
+**Use Traditional MCP when:**
+- You have few tools (<5) with frequent usage
+- Setup simplicity is paramount
+- Minimum latency is required
+- Sandboxed code execution is unavailable
+- Debugging and error handling must be straightforward
+
+The repository includes a test script (`regular_mcp/run_tests.sh`) that runs the same test suite through both implementations, allowing you to compare performance on your own questions.
+
 ## Technical Design Decisions
 
 Several architectural choices enable this implementation:

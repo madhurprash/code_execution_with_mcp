@@ -41,6 +41,7 @@ Thumbs.db
 logs/
 output/
 *.csv
+generated_code/
 
 # AWS
 .aws/

@@ -1,79 +1,118 @@
 {
   "test_dataset": {
-    "name": "GitHub MCP Tools Test Dataset",
-    "description": "Synthetic dataset for testing GitHub MCP tools integration with madhurprash repositories",
-    "total_questions": 60,
+    "name": "GitHub MCP Tools Test Dataset - Filtered Analysis",
+    "description": "Questions designed to test efficient data filtering and summarization from madhurprash repositories",
+    "total_questions": 10,
     "questions": [
       {
         "id": 1,
-        "category": "repository_search",
-        "question": "Find all repositories owned by user madhurprash and list them with their descriptions",
-        "difficulty": "easy",
+        "category": "repository_analysis",
+        "question": "Analyze ALL repositories owned by madhurprash and identify the top 5 most starred repositories. For each, provide the name, star count, primary language, and description.",
+        "difficulty": "medium",
         "expected_tools": [
-          "search_repositories",
-          "search_users"
-        ]
+          "search_users",
+          "get_repos"
+        ],
+        "expected_behavior": "Fetch all repos, sort by stars, return only top 5 with specific fields"
       },
       {
         "id": 2,
-        "category": "complex",
-        "question": "Analyze the repository structure of fmbench-orchestrator and identify the main components and their purposes",
-        "difficulty": "hard",
-        "expected_tools": [
-          "list_repository_files",
-          "get_file_contents",
-          "search_code"
-        ]
-      },
-      {
-        "id": 3,
-        "category": "repository_search",
-        "question": "Find all repositories owned by madhurprash that are related to agent frameworks or multi-agent systems",
+        "category": "repository_analysis",
+        "question": "Examine ALL repositories owned by madhurprash and categorize them by primary programming language. Return a summary showing each language and how many repos use it, sorted by count descending.",
         "difficulty": "medium",
         "expected_tools": [
-          "search_repositories"
-        ]
+          "search_users",
+          "get_repos"
+        ],
+        "expected_behavior": "Fetch all repos, group by language, return language distribution summary"
       },
       {
         "id": 3,
-        "category": "code_search",
-        "question": "Find all Python files that implement agent orchestration in the A2A-Multi-Agents-AgentCore repository",
-        "difficulty": "hard",
+        "category": "repository_analysis",
+        "question": "From ALL madhurprash repositories, identify those specifically related to 'agents' or 'multi-agent systems' by analyzing repository names, descriptions, and topics. Return only the top 10 most relevant with their names, descriptions, and star counts.",
+        "difficulty": "medium",
         "expected_tools": [
-          "search_code",
-          "list_repository_files"
-        ]
+          "search_users",
+          "get_repos"
+        ],
+        "expected_behavior": "Fetch all repos, filter by keywords in name/description/topics, return top 10 matches"
       },
       {
         "id": 4,
-        "category": "code_search",
-        "question": "Search for code that uses Amazon Bedrock API calls in the meta-tools-and-agents repository",
+        "category": "repository_analysis",
+        "question": "Analyze ALL madhurprash repositories and identify which ones are forked vs original. Return summary statistics: total repos, number of forks, number of original repos, and list the top 5 most forked repositories.",
         "difficulty": "medium",
         "expected_tools": [
-          "search_code"
-        ]
+          "search_users",
+          "get_repos"
+        ],
+        "expected_behavior": "Fetch all repos, check fork status, return aggregated statistics + top 5"
       },
       {
         "id": 5,
-        "category": "complex",
-        "question": "Analyze the strands-multi-agentic-system repository and identify all sample implementations provided",
-        "difficulty": "hard",
+        "category": "repository_analysis",
+        "question": "Scan ALL madhurprash repositories and find those that contain 'AWS' or 'Bedrock' in their name, description, or topics. Return a filtered list with repository names, descriptions, and AWS-related topics.",
+        "difficulty": "medium",
         "expected_tools": [
-          "list_repository_files",
-          "get_file_contents",
-          "search_code"
-        ]
+          "search_users",
+          "get_repos"
+        ],
+        "expected_behavior": "Fetch all repos, filter by AWS/Bedrock keywords, return matches with specific fields"
       },
       {
         "id": 6,
-        "category": "code_search",
-        "question": "Find all configuration YAML files in the AgentWatch repository and list their purposes",
+        "category": "repository_analysis",
+        "question": "Analyze ALL madhurprash repositories to find the most active ones based on recent updates. Return the top 10 repositories by last update date, showing name, last updated date, and description.",
         "difficulty": "medium",
         "expected_tools": [
-          "list_repository_files",
-          "search_code",
-          "get_file_contents"
-        ]
+          "search_users",
+          "get_repos"
+        ],
+        "expected_behavior": "Fetch all repos, sort by updated_at, return top 10 with dates"
+      },
+      {
+        "id": 7,
+        "category": "repository_analysis",
+        "question": "From ALL madhurprash repositories, identify those with open source licenses. Summarize by license type showing count per license, and list the top 5 most starred licensed repositories.",
+        "difficulty": "medium",
+        "expected_tools": [
+          "search_users",
+          "get_repos"
+        ],
+        "expected_behavior": "Fetch all repos, filter by license, group by license type, return summary + top 5"
+      },
+      {
+        "id": 8,
+        "category": "repository_analysis",
+        "question": "Examine ALL madhurprash repositories and calculate aggregate statistics: total repositories, total stars across all repos, total forks across all repos, and average stars per repository. Also identify the language with most total stars.",
+        "difficulty": "hard",
+        "expected_tools": [
+          "search_users",
+          "get_repos"
+        ],
+        "expected_behavior": "Fetch all repos, compute aggregates, return statistical summary"
+      },
+      {
+        "id": 9,
+        "category": "repository_analysis",
+        "question": "Analyze ALL madhurprash repositories and identify those related to machine learning or AI by checking names, descriptions, and topics for keywords like 'ML', 'AI', 'model', 'LLM', 'agent'. Return top 10 matches sorted by stars.",
+        "difficulty": "medium",
+        "expected_tools": [
+          "search_users",
+          "get_repos"
+        ],
+        "expected_behavior": "Fetch all repos, filter by ML/AI keywords, sort by stars, return top 10"
+      },
+      {
+        "id": 10,
+        "category": "repository_analysis",
+        "question": "From ALL madhurprash repositories, find those that have associated topics/tags. Analyze the topics and return the 15 most frequently used topics across all repositories with their occurrence counts.",
+        "difficulty": "hard",
+        "expected_tools": [
+          "search_users",
+          "get_repos"
+        ],
+        "expected_behavior": "Fetch all repos, extract all topics, count frequencies, return top 15"
       }
     ]
   }

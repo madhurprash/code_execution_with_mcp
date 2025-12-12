@@ -32,7 +32,7 @@ from dotenv import load_dotenv
 # agent invocations
 from langsmith import traceable
 from langchain.tools import tool
-from typing import Any, Dict, Optional
+from typing import Any, Dict, Optional, List
 from langchain.agents import create_agent
 from botocore.exceptions import ClientError
 from langchain_aws import ChatBedrockConverse
@@ -68,6 +68,9 @@ _env_initialized = False
 _files_uploaded = False
 _deps_installed = False
 _nodejs_installed = False
+
+# Global list to track generated code in current session
+_generated_code_history: List[Dict[str, str]] = []
 
 def _get_or_create_code_client(
     region: str,
@@ -244,6 +247,85 @@ def _get_or_create_code_client(
         logger.error(f"Failed to start new session: {e}", exc_info=True)
         raise
 
+
+def _save_generated_code(
+    code: str,
+    description: str = "",
+) -> str:
+    """Save generated code to a file for inspection.
+
+    Saves the generated Python code to the generated_code directory with a timestamp.
+    Also prints the code to the console for immediate visibility.
+    Stores code in global history for retrieval.
+
+    Args:
+        code: The Python code to save
+        description: Optional description of what the code does
+
+    Returns:
+        Filepath where the code was saved
+    """
+    from datetime import datetime
+    global _generated_code_history
+
+    try:
+        # Create directory for generated code
+        output_dir = Path("generated_code")
+        output_dir.mkdir(exist_ok=True)
+
+        # Create filename with timestamp
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")[:-3]  # milliseconds
+        filename = f"code_{timestamp}.py"
+        filepath = output_dir / filename
+
+        # Prepare code with description header
+        code_with_header = ""
+        if description:
+            code_with_header += f'"""\n{description}\n"""\n\n'
+        code_with_header += code
+
+        # Save to file
+        with open(filepath, "w", encoding="utf-8") as f:
+            f.write(code_with_header)
+
+        logger.info(f"Generated code saved to: {filepath}")
+
+        # Store in global history
+        _generated_code_history.append({
+            "timestamp": timestamp,
+            "description": description,
+            "code": code,
+            "filepath": str(filepath)
+        })
+
+        # Print code to console with formatting
+        print("\n" + "=" * 80)
+        print("GENERATED CODE")
+        if description:
+            print(f"Description: {description}")
+        print("=" * 80)
+        print(code)
+        print("=" * 80 + "\n")
+
+        return str(filepath)
+
+    except Exception as e:
+        logger.warning(f"Failed to save generated code: {e}")
+        return ""
+
+
+def get_and_clear_generated_code_history() -> List[Dict[str, str]]:
+    """Get and clear the generated code history.
+
+    Returns:
+        List of generated code entries with timestamp, description, code, and filepath
+    """
+    global _generated_code_history
+    history = _generated_code_history.copy()
+    _generated_code_history.clear()
+    return history
+
+
 @tool
 def execute_python(
     code: str,
@@ -270,6 +352,9 @@ def execute_python(
         logger.info(f"Executing code: {description}")
     else:
         logger.info("Executing code")
+
+    # Save generated code to file for debugging/inspection
+    _save_generated_code(code, description)
     try:
         # Load config
         config = load_config()
@@ -685,24 +770,33 @@ def _execute_agent_query(
     query: str,
     config: Dict[str, Any],
     model_id: str,
+    track_per_step: bool = True,
 ) -> Dict[str, Any]:
-    """Execute a single agent query with LangSmith tracing.
+    """Execute a single agent query with LangSmith tracing and per-step token tracking.
 
     This function wraps the agent invocation with @traceable to automatically
     log metrics to LangSmith including input/output tokens, cost, and latency.
+
+    It also tracks token usage at each step to help identify where tokens are being consumed.
 
     Args:
         agent: Configured agent executor
         query: User query
         config: LangGraph config with thread_id
         model_id: Model ID for cost calculation
+        track_per_step: Enable per-step token tracking (default: True)
 
     Returns:
-        Dictionary with response and metrics
+        Dictionary with response and metrics including per-step breakdown
     """
     import time
 
     start_time = time.time()
+
+    # Track tokens per step
+    step_tokens = []
+    cumulative_input = 0
+    cumulative_output = 0
 
     # Execute the agent
     result = agent.invoke(
@@ -722,17 +816,50 @@ def _execute_agent_query(
         else:
             response_text = str(last_message)
 
-    # Extract token usage from response
+    # Extract token usage from response with per-step tracking
     input_tokens = 0
     output_tokens = 0
 
-    # Try to extract token usage from result
+    # Try to extract token usage from result with step tracking
     if "messages" in result:
+        step_num = 0
         for msg in result["messages"]:
             if hasattr(msg, "usage_metadata"):
                 metadata = msg.usage_metadata
-                input_tokens += metadata.get("input_tokens", 0)
-                output_tokens += metadata.get("output_tokens", 0)
+                step_input = metadata.get("input_tokens", 0)
+                step_output = metadata.get("output_tokens", 0)
+
+                input_tokens += step_input
+                output_tokens += step_output
+
+                # Track per-step usage
+                if track_per_step and (step_input > 0 or step_output > 0):
+                    step_num += 1
+                    cumulative_input += step_input
+                    cumulative_output += step_output
+                    step_cost = calculate_cost(model_id, step_input, step_output)
+
+                    step_info = {
+                        "step": step_num,
+                        "input_tokens": step_input,
+                        "output_tokens": step_output,
+                        "total_tokens": step_input + step_output,
+                        "cumulative_input": cumulative_input,
+                        "cumulative_output": cumulative_output,
+                        "cumulative_total": cumulative_input + cumulative_output,
+                        "step_cost": step_cost,
+                        "message_type": msg.__class__.__name__,
+                    }
+                    step_tokens.append(step_info)
+
+                    # Log per-step metrics
+                    logger.info(
+                        f"Step {step_num}: {step_input:,} in / {step_output:,} out "
+                        f"= {step_input + step_output:,} total "
+                        f"(cumulative: {cumulative_input + cumulative_output:,}) "
+                        f"${step_cost:.6f}"
+                    )
+
     total_tokens = input_tokens + output_tokens
     # Calculate cost
     cost = calculate_cost(
@@ -751,12 +878,20 @@ def _execute_agent_query(
             "output_tokens": output_tokens,
             "total_tokens": total_tokens,
             "estimated_cost_usd": cost,
+            "step_breakdown": step_tokens,
         }
 
-    logger.debug(
+    logger.info(
         f"Query completed: latency={latency:.2f}s, "
-        f"tokens={total_tokens}, cost=${cost:.6f}"
+        f"tokens={total_tokens:,}, cost=${cost:.6f}"
     )
+
+    # Log token efficiency warning if tokens are high
+    if total_tokens > 10000:
+        logger.warning(
+            f"⚠️  HIGH TOKEN USAGE: {total_tokens:,} tokens used! "
+            f"Consider filtering data in code execution before returning results."
+        )
 
     return {
         "response": response_text,
@@ -765,6 +900,7 @@ def _execute_agent_query(
         "output_tokens": output_tokens,
         "total_tokens": total_tokens,
         "estimated_cost_usd": cost,
+        "step_breakdown": step_tokens,
     }
 
 
@@ -838,10 +974,22 @@ def _run_interactive_mode(
                 print(f"  Latency: {result['latency_seconds']:.2f}s")
                 print(f"  Tokens: {result['total_tokens']:,} "
                       f"(in: {result['input_tokens']:,}, out: {result['output_tokens']:,})")
-                if result["cache_read_tokens"] > 0 or result["cache_write_tokens"] > 0:
-                    print(f"  Cache: read={result['cache_read_tokens']:,}, "
-                          f"write={result['cache_write_tokens']:,}")
                 print(f"  Cost: ${result['estimated_cost_usd']:.6f}")
+
+                # Show per-step breakdown if available
+                if result.get("step_breakdown"):
+                    print(f"\n  Per-Step Breakdown:")
+                    for step in result["step_breakdown"]:
+                        print(f"    Step {step['step']}: "
+                              f"{step['input_tokens']:,} in / {step['output_tokens']:,} out "
+                              f"= {step['total_tokens']:,} total "
+                              f"(cumulative: {step['cumulative_total']:,})")
+
+                # Token efficiency warning
+                if result["total_tokens"] > 10000:
+                    print(f"\n  ⚠️  WARNING: High token usage ({result['total_tokens']:,} tokens)")
+                    print(f"      Consider filtering data in code execution before returning results.")
+                    print(f"      Target: <1,000 tokens per response for 99% cost reduction")
 
         except KeyboardInterrupt:
             print("\n\nInterrupted. Goodbye!")

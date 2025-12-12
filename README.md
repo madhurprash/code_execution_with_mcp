@@ -45,19 +45,37 @@ See [mcp_registry/README.md](mcp_registry/README.md) for detailed usage instruct
 - GitHub Personal Access Token
 - Slack Bot Token
 
-## Installation
+## Getting Started
+
+### 1. Install uv and Set Up Python Environment
 
 ```bash
-# Install dependencies
-uv add PyGithub slack-sdk pydantic langchain langchain-aws bedrock-agentcore
+# Install uv
+curl -LsSf https://astral.sh/uv/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH"
 
-# Install dev dependencies
-uv add --dev pytest pytest-asyncio ruff mypy
+# Create virtual environment and sync dependencies
+uv venv && source .venv/bin/activate && uv pip sync pyproject.toml
+
+# Set environment variable for uv
+export UV_PROJECT_ENVIRONMENT=.venv
+
+# Install additional dependencies
+uv add zmq
+
+# Install Jupyter kernel (if needed)
+python -m ipykernel install --user --name=.venv --display-name="Python (uv env)"
 ```
+
+### 2. Install Project Dependencies
+
+Dependencies are already defined in `pyproject.toml` and will be installed during the sync step above. The project includes:
+- **Core**: PyGithub, slack-sdk, pydantic, langchain, langchain-aws, bedrock-agentcore
+- **Dev**: pytest, pytest-asyncio, ruff, mypy
 
 ## Configuration
 
-### 1. Create Environment File
+### 3. Create Environment File
 
 Copy the example environment file and fill in your credentials:
 
@@ -65,7 +83,7 @@ Copy the example environment file and fill in your credentials:
 cp .env.example .env
 ```
 
-### 2. Set Up GitHub Token
+### 4. Set Up GitHub Token
 
 1. Go to https://github.com/settings/tokens
 2. Click "Generate new token" → "Generate new token (classic)"
@@ -78,7 +96,7 @@ cp .env.example .env
    GITHUB_TOKEN=github_pat_YOUR_TOKEN_HERE
    ```
 
-### 3. Set Up Slack Bot Token
+### 5. Set Up Slack Bot Token
 
 1. Go to https://api.slack.com/apps
 2. Create a new app or select existing app
@@ -94,7 +112,7 @@ cp .env.example .env
    SLACK_BOT_TOKEN=xoxb-YOUR-TOKEN-HERE
    ```
 
-### 4. AWS Configuration
+### 6. AWS Configuration
 
 Ensure AWS credentials are configured:
 
@@ -157,6 +175,173 @@ result = post_message(
 print(f"Message posted at: {result['timestamp']}")
 ```
 
+## Testing
+
+### Running Tests
+
+The project includes a test suite that can be run using the provided test script or directly with pytest:
+
+```bash
+# Run all tests using the test script
+./run_tests.sh
+```
+
+### Testing MCP Integration
+
+There are two main ways to test MCP functionality:
+
+#### 1. Regular MCP Server Testing
+
+Test the MCP server directly using the MCP inspector or client tools:
+
+```bash
+# Start MCP server (if applicable)
+uv run python -m mcp_server
+
+# Test with MCP inspector
+npx @modelcontextprotocol/inspector
+```
+
+#### 2. Configuration-Based MCP Testing
+
+Test MCP integration through configuration files:
+
+**Update Claude Desktop Config** (`~/.claude/config.json` or similar):
+
+```json
+{
+  "mcpServers": {
+    "code-execution-mcp": {
+      "command": "uv",
+      "args": ["run", "python", "-m", "mcp_server"],
+      "env": {
+        "UV_PROJECT_ENVIRONMENT": ".venv"
+      }
+    }
+  }
+}
+```
+
+**To modify the MCP server configuration:**
+
+1. Edit the config file in `~/.claude/config.json` (or your Claude config location)
+2. Update the server name, command, arguments, or environment variables
+3. Restart Claude Desktop to pick up changes
+4. Test the new configuration
+
+**Example custom configuration:**
+
+```json
+{
+  "mcpServers": {
+    "custom-mcp-name": {
+      "command": "uv",
+      "args": ["run", "python", "custom_mcp.py"],
+      "env": {
+        "GITHUB_TOKEN": "${GITHUB_TOKEN}",
+        "SLACK_BOT_TOKEN": "${SLACK_BOT_TOKEN}",
+        "UV_PROJECT_ENVIRONMENT": ".venv"
+      }
+    }
+  }
+}
+```
+
+### Running Code Directly
+
+You can also run Python code directly for quick testing:
+
+```bash
+# Run main application
+uv run python code_exec_with_mcp_agent.py
+```
+
+### Comparing with Regular MCP Approach
+
+To compare the performance and token usage between the code execution approach and the regular MCP approach:
+
+```bash
+# Run the regular MCP comparison tests
+./regular_mcp/run_tests.sh
+```
+
+This will run the same test suite using the traditional MCP approach (sending all tool definitions to the model) and generate comparison results. You can then compare:
+
+- **Token Usage**: Regular MCP uses 100,000+ tokens vs Code Execution MCP uses ~27,000 tokens
+- **Cost Efficiency**: Regular MCP costs ~$0.36/request vs Code Execution MCP costs ~$0.11/request
+- **Response Quality**: Compare accuracy and completeness of responses
+
+See the examples in the [Comparison Results](#comparison-results) section below for detailed metrics.
+
+## Comparison Results
+
+Below are real examples comparing the two approaches on the same task:
+
+### Task: Analyze ALL repositories owned by madhurprash and identify the top 5 most starred repositories
+
+#### Code Execution with MCP Approach
+
+**Metrics:**
+- **Latency**: 53.49 seconds
+- **Input Tokens**: 26,888
+- **Output Tokens**: 1,888
+- **Total Tokens**: 28,776
+- **Estimated Cost**: $0.109
+
+**Result Quality:**
+- ✅ Correctly analyzed all 83 repositories
+- ✅ Provided exact star counts (6, 5, 3, 3, 3)
+- ✅ Correctly identified primary languages (Jupyter Notebook, Python)
+- ✅ Complete and accurate descriptions
+- ✅ Generated executable Python code for verification
+
+**Generated Code:**
+The agent generated Python code that:
+1. Used PyGithub to fetch all repositories
+2. Sorted by star count
+3. Extracted top 5 with complete metadata
+4. Formatted results in both human-readable and JSON formats
+
+#### Regular MCP Approach
+
+**Metrics:**
+- **Latency**: 37.51 seconds
+- **Input Tokens**: 112,837
+- **Output Tokens**: 1,241
+- **Total Tokens**: 114,078
+- **Estimated Cost**: $0.357
+
+**Result Quality:**
+- ⚠️ Could not determine exact star counts
+- ⚠️ Had to rely on GitHub API sort order
+- ⚠️ Less precise language identification
+- ⚠️ No executable code generated for verification
+
+**Key Observations:**
+- The API response didn't include actual star counts
+- Had to make assumptions based on sort order
+- Results were less precise and verifiable
+
+### Key Takeaways
+
+| Metric | Code Execution MCP | Regular MCP | Improvement |
+|--------|-------------------|-------------|-------------|
+| **Token Usage** | 28,776 | 114,078 | **74.8% reduction** |
+| **Cost per Request** | $0.109 | $0.357 | **69.5% savings** |
+| **Accuracy** | Exact star counts | Approximate order | **More precise** |
+| **Verifiability** | Generated code | No code | **More transparent** |
+| **Latency** | 53.5s | 37.5s | 42% slower* |
+
+\* *While code execution has slightly higher latency due to code generation and execution, the dramatic cost savings and improved accuracy make it the preferred approach for most use cases.*
+
+### Why Code Execution MCP is Better
+
+1. **Dramatic Cost Reduction**: 69.5% lower cost per request
+2. **Better Accuracy**: Direct API access provides exact data
+3. **Transparency**: Generated code can be reviewed and verified
+4. **Flexibility**: Agent can adapt code based on API responses
+5. **Future-Proof**: Code can handle API changes dynamically
+
 ## Design Philosophy
 
 This implementation follows the "Code Execution with MCP" pattern:
@@ -188,16 +373,16 @@ This represents a **98.7% reduction** in token usage.
 
 ```bash
 # Interactive mode
-uv run python main.py
+uv run python code_exec_with_mcp_agent.py
 
 # Single query mode
-uv run python main.py --query "List all GitHub repositories for user anthropics"
+uv run python code_exec_with_mcp_agent.py --query "List all GitHub repositories for user anthropics"
 
 # With custom model
-uv run python main.py --model anthropic.claude-haiku-4-5-20251001-v1:0
+uv run python code_exec_with_mcp_agent.py --model anthropic.claude-haiku-4-5-20251001-v1:0
 
 # Enable debug logging
-uv run python main.py --debug
+uv run python code_exec_with_mcp_agent.py --debug
 ```
 
 The agent will use the filesystem tools to progressively discover MCP tools and execute code to accomplish your tasks.
@@ -219,25 +404,6 @@ return {
     "url": result["url"]
 }
 ```
-
-## Development
-
-```bash
-# Run linting and formatting
-uv run ruff check --fix . && uv run ruff format .
-
-# Run type checking
-uv run mypy mcp_registry/
-
-# Run tests
-uv run pytest
-```
-
-## Documentation
-
-- **[Implementation Design](IMPLEMENTATION_DESIGN.md)**: Complete implementation guide for building the production system
-- **[Design Document](.scratchpad.md)**: Architectural decisions and patterns
-- **[MCP Registry README](mcp_registry/README.md)**: Detailed tool usage guide
 
 ## Implementation Status
 

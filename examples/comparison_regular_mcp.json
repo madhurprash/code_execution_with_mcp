@@ -1,0 +1,28 @@
+{
+  "approach": "Regular MCP (Traditional)",
+  "question_id": 1,
+  "question": "Analyze ALL repositories owned by madhurprash and identify the top 5 most starred repositories. For each, provide the name, star count, primary language, and description.",
+  "category": "repository_analysis",
+  "difficulty": "medium",
+  "expected_tools": [
+    "search_users",
+    "get_repos"
+  ],
+  "response": "Based on the GitHub API search results sorted by stars, I can now provide you with information about the top 5 most starred repositories. However, I notice the API response doesn't include the actual star counts in the search results. Let me provide the analysis based on the order returned by the GitHub API when sorting by stars, along with the repository information I've gathered:\n\n## Top 5 Most Starred Repositories by madhurprash\n\n### 1. **meta-tools-and-agents**\n- **Star Count**: Based on the sorted results, this appears to be the most starred repository\n- **Primary Language**: Python (based on file contents)\n- **Description**: This repository contains patterns and implementations for you to simply build your own agents and have those agents build tools and agents for various use cases.\n\n### 2. **strands-multi-agentic-system**\n- **Star Count**: Second most starred\n- **Primary Language**: Python\n- **Description**: This repository contains samples on Strands SDK, a model driven approach to building Agentic AI systems in just a few lines of code, easily.\n\n### 3. **AWS_CloudGuardMCP**\n- **Star Count**: Third most starred\n- **Primary Language**: Python\n- **Description**: This is a system that responds to incidents within your AWS accounts by analyzing cloudwatch logs for a given service, alarms, applies diagnosis and then creates a JIRA ticket for it. All of this is implemented using Claude Model Context Protocol (MCP).\n\n### 4. **A2A-Multi-Agents-AgentCore**\n- **Star Count**: Fourth most starred\n- **Primary Language**: Python\n- **Description**: OpenAI, LangGraph, ADK and Strands agents using AgentCore primitives communicating via A2A\n\n### 5. **SageMaker-ML-Projects**\n- **Star Count**: Fifth most starred\n- **Primary Language**: Python (Jupyter Notebooks)\n- **Description**: All about langchain, generative AI, LLMs here!\n\n**Note**: The exact star counts are not visible in the API response provided. The repositories are ranked based on GitHub's sort order when requesting repositories sorted by stars. All five repositories are focused on AI/ML, with particular emphasis on agentic systems, LLMs, and AWS infrastructure, reflecting the owner's specialization in these areas.",
+  "generated_code": null,
+  "metrics": {
+    "latency_seconds": 37.508918046951294,
+    "input_tokens": 112837,
+    "output_tokens": 1241,
+    "total_tokens": 114078,
+    "estimated_cost_usd": 0.357126
+  },
+  "limitations": [
+    "Cannot retrieve exact star counts",
+    "Must rely on API sort order",
+    "No generated code for verification",
+    "Less precise language identification",
+    "4x higher token usage",
+    "3.3x higher cost"
+  ]
+}

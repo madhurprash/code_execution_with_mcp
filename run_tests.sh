@@ -72,7 +72,11 @@ from datetime import datetime
 from typing import Dict, List, Any
 
 # Import the agent components
-from code_exec_with_mcp_agent import _create_agent_executor, _execute_agent_query
+from code_exec_with_mcp_agent import (
+    _create_agent_executor,
+    _execute_agent_query,
+    get_and_clear_generated_code_history,
+)
 
 # Configure logging
 logging.basicConfig(
@@ -148,11 +152,16 @@ def run_test_suite(
             result = _execute_agent_query(agent, question, config, model_id)
             end_time = time.time()
 
+            # Get generated code history for this question
+            generated_code = get_and_clear_generated_code_history()
+
             # Print response
             print(f"A: {result['response'][:500]}...")  # Print first 500 chars
             print(f"\nMetrics: {result['latency_seconds']:.2f}s | "
                   f"{result['total_tokens']:,} tokens | "
                   f"${result['estimated_cost_usd']:.6f}")
+            if generated_code:
+                print(f"Generated Code: {len(generated_code)} code snippet(s)")
 
             # Store results
             question_result = {
@@ -162,6 +171,7 @@ def run_test_suite(
                 "difficulty": difficulty,
                 "expected_tools": question_data.get("expected_tools", []),
                 "response": result["response"],
+                "generated_code": generated_code,  # Add generated code to results
                 "metrics": {
                     "latency_seconds": result["latency_seconds"],
                     "input_tokens": result["input_tokens"],
@@ -208,6 +218,9 @@ def run_test_suite(
             logger.error(f"Failed to execute question {question_id}: {e}", exc_info=True)
             print(f"\nError: {e}")
 
+            # Get any generated code even on error
+            generated_code = get_and_clear_generated_code_history()
+
             question_result = {
                 "question_id": question_id,
                 "question": question,
@@ -215,6 +228,7 @@ def run_test_suite(
                 "difficulty": difficulty,
                 "expected_tools": question_data.get("expected_tools", []),
                 "response": None,
+                "generated_code": generated_code,  # Include even on error
                 "metrics": None,
                 "success": False,
                 "error": str(e),
