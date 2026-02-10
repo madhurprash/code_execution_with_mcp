@@ -140,12 +140,15 @@ def call_tool(
     Example:
         result = call_tool("executeCommand", {"command": "pip install requests"})
     """
-    # Import globals from code_exec_with_mcp_agent module
-    import code_exec_with_mcp_agent
+    # Import globals from the main module
+    # Note: When running as a script, the module is __main__, not code_exec_with_mcp_agent
+    # So we need to use sys.modules to get the actual running module
+    import sys
+    main_module = sys.modules.get('__main__')
 
-    _dp_client = code_exec_with_mcp_agent._dp_client
-    _interpreter_id = code_exec_with_mcp_agent._interpreter_id
-    _session_id = code_exec_with_mcp_agent._session_id
+    _dp_client = getattr(main_module, '_dp_client', None)
+    _interpreter_id = getattr(main_module, '_interpreter_id', None)
+    _session_id = getattr(main_module, '_session_id', None)
 
     if not _dp_client or not _interpreter_id or not _session_id:
         raise RuntimeError(
